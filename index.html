@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f1eee7">
 <!-- Schriften: Geist und Geist Mono (Vercel, SIL Open Font License), lokal eingebunden. Keine Fotos, keine externen Dienste. -->
 <script>/* Intro bei jedem Laden der Startseite; ?intro erzwingt es auch mit Anker. */
-(function(){var d=document.documentElement;d.classList.add('js');try{var force=/[?&]intro\b/.test(location.search),h=location.hash.replace('#','');if(h==='impressum'||h==='datenschutz'){location.replace('/'+h);return}var n=(performance.getEntriesByType('navigation')[0]||{}).type,intern=n!=='reload'&&document.referrer.indexOf(location.origin+'/')===0&&/\/(impressum|datenschutz)/.test(document.referrer);if(force||!intern&&(!h||h==='start')){d.classList.add('intro-run','intro-veil');if('scrollRestoration' in history)history.scrollRestoration='manual';}}catch(e){}})();</script>
+(function(){var d=document.documentElement;d.classList.add('js');if(window.matchMedia&&matchMedia('(max-width:1023px)').matches)d.classList.add('handy');try{var force=/[?&]intro\b/.test(location.search),h=location.hash.replace('#','');if(h==='impressum'||h==='datenschutz'){location.replace('/'+h);return}var n=(performance.getEntriesByType('navigation')[0]||{}).type,intern=n!=='reload'&&document.referrer.indexOf(location.origin+'/')===0&&/\/(impressum|datenschutz)/.test(document.referrer);if(sessionStorage.getItem('ohne-intro')){sessionStorage.removeItem('ohne-intro');intern=true}if(force||!intern&&(!h||h==='start')){d.classList.add('intro-run','intro-veil');if('scrollRestoration' in history)history.scrollRestoration='manual';}}catch(e){}})();</script>
 <link rel="canonical" href="https://www.leinsle.site/">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -24,6 +24,21 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Leinsle Design","url":"https://www.leinsle.site/"}</script>
+<link rel="preload" as="script" href="/assets/gsap.min.js" media="(min-width:1024px)">
+<link rel="preload" as="script" href="/assets/ScrollTrigger.min.js" media="(min-width:1024px)">
+<link rel="preload" as="script" href="/assets/lenis.min.js" media="(min-width:1024px)">
+<link rel="preload" as="script" href="/assets/hammer-model.js" media="(min-width:1024px)">
+<link rel="preload" as="script" href="/assets/site.js" media="(min-width:1024px)">
+<link rel="preload" as="script" href="/assets/einstieg.js" media="(min-width:1024px)">
+<link rel="preload" as="script" href="/assets/three.min.js" media="(min-width:1024px)">
+<link rel="preload" as="script" href="/assets/hammer.js" media="(min-width:1024px)">
+<link rel="preload" as="script" href="/assets/pc.js" media="(min-width:1024px)">
+<link rel="preload" as="script" href="/assets/kasse.js" media="(min-width:1024px)">
+<link rel="preload" as="script" href="/assets/slogan.js" media="(min-width:1024px)">
+<link rel="preload" as="script" href="/assets/geeks3d.js" media="(min-width:1024px)">
+<link rel="preload" as="script" href="/assets/geeks.js" media="(min-width:1024px)">
+<link rel="preload" as="script" href="/assets/handy.js" media="(max-width:1023px)">
+<link rel="preload" as="image" href="/assets/h-hammer.webp" media="(max-width:1023px)">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -93,8 +108,7 @@
   }
 
   function draw(t) { lastT = t; ctx.setTransform(dpr * s, 0, 0, dpr * s, 0, 0); firma(); }
-  function loop(now) { if (!running) return; raf = requestAnimationFrame(loop); draw((now - t0) / 1000); }
-  layout(); draw(0); running = true; raf = requestAnimationFrame(loop);
+  layout(); draw(0); running = true;   /* steht still, ein Bild genügt */
 
   window.Retro = {
     canvas: cv, t0: t0,
@@ -148,6 +162,7 @@
       </section>
       <figure class="pc" aria-label="Ein alter Computer, auf dem Bildschirm laufen grüne Nullen und Einsen">
         <canvas class="pc__gl" aria-hidden="true"></canvas>
+        <div class="hp" aria-hidden="true"><picture><source media="(max-width:1023px)" srcset="/assets/h-pc.webp"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="880" height="788" decoding="async"></picture><canvas class="hp__s" width="320" height="240"></canvas></div>
       </figure>
     </div>
   </div>
@@ -202,13 +217,14 @@
 <div class="pr__trk"><i class="pr__mark" id="arbeit" aria-hidden="true"></i><div class="till" data-flip>
     
     <canvas aria-hidden="true"></canvas>
+    <div class="hk" aria-hidden="true"><div class="hk__p"><img src="/assets/h-bon.webp" alt="" width="700" height="1145" loading="lazy" decoding="async"></div><img class="hk__k" src="/assets/h-kasse.webp" alt="" width="940" height="598" loading="lazy" decoding="async"><canvas class="hk__a" width="680" height="84"></canvas></div>
     <div class="till__t"><h2 id="till-h">Leistungen ab 200 € inkl. MwSt.</h2><p>Neue Website, Neugestaltung, Überarbeitung, Planung, Design, Programmierung, Handy-Ansicht, SEO, Veröffentlichung, Betreuung</p><p>Apps auf Anfrage</p><p>Endpreis auf Anfrage</p></div>
   </div>
   
 </div>
 </section>
 <script>(function(){var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,ok=false;try{ok=!!document.createElement('canvas').getContext('webgl2')}catch(e){}
-if(r||!ok)return;document.documentElement.classList.add('lade-an')})();</script>
+if(r||!ok||document.documentElement.classList.contains('handy'))return;document.documentElement.classList.add('lade-an')})();</script>
   <section class="wk" id="arbeit-liste" data-tone="paper" aria-labelledby="wk-h">
     <div class="wk__in">
       <div class="wk__txt">
@@ -216,27 +232,27 @@ if(r||!ok)return;document.documentElement.classList.add('lade-an')})();</script>
       </div>
       <ul class="wk__g">
         <li class="wk__c"><figure>
-          <div class="wk__m"><img src="/assets/k2-cafe.jpg" alt="Startseite der Kaffeebar Mahlwerk: riesige, teils durchscheinende Wortmarke über einem Foto, in dem frisch geröstete Bohnen aus dem Röster in die Kühlwanne fallen, unten zwei Produktkarten mit Preis." width="1440" height="810" decoding="async"><canvas aria-hidden="true"></canvas></div>
+          <div class="wk__m"><picture><source media="(max-width:1023px)" srcset="/assets/h-mahlwerk.webp"><img loading="lazy" src="/assets/k2-cafe.jpg" alt="Startseite der Kaffeebar Mahlwerk: riesige, teils durchscheinende Wortmarke über einem Foto, in dem frisch geröstete Bohnen aus dem Röster in die Kühlwanne fallen, unten zwei Produktkarten mit Preis." width="1440" height="810" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
           <figcaption class="mono"><b>MAHLWERK / KAFFEEBAR</b><span>KONZEPT · 2026</span></figcaption>
         </figure></li>
         <li class="wk__c"><figure>
-          <div class="wk__m"><img src="/assets/k2-toy.jpg" alt="Startseite des Figurenladens kapsel: Überschrift „Bohnen“, darunter eine rote Vinylfigur in Tomatenform zwischen den Hälften einer geöffneten Kapsel." width="1440" height="810" decoding="async"><canvas aria-hidden="true"></canvas></div>
+          <div class="wk__m"><picture><source media="(max-width:1023px)" srcset="/assets/h-kapsel.webp"><img loading="lazy" src="/assets/k2-toy.jpg" alt="Startseite des Figurenladens kapsel: Überschrift „Bohnen“, darunter eine rote Vinylfigur in Tomatenform zwischen den Hälften einer geöffneten Kapsel." width="1440" height="810" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
           <figcaption class="mono"><b>KAPSEL / FIGURENSHOP</b><span>KONZEPT · 2026</span></figcaption>
         </figure></li>
         <li class="wk__c"><figure>
-          <div class="wk__m"><img src="/assets/k2-cons.jpg" alt="Startseite der Halden Beratung: Überschrift „Der Weg ist selten gerade. Wir gehen ihn mit Ihnen.“ über einer Lichtspur, die sich abends durch Weinberge windet, unten drei Karten mit aktuellen Mandaten." width="1440" height="810" decoding="async"><canvas aria-hidden="true"></canvas></div>
+          <div class="wk__m"><picture><source media="(max-width:1023px)" srcset="/assets/h-halden.webp"><img loading="lazy" src="/assets/k2-cons.jpg" alt="Startseite der Halden Beratung: Überschrift „Der Weg ist selten gerade. Wir gehen ihn mit Ihnen.“ über einer Lichtspur, die sich abends durch Weinberge windet, unten drei Karten mit aktuellen Mandaten." width="1440" height="810" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
           <figcaption class="mono"><b>HALDEN BERATUNG / CONSULTING</b><span>KONZEPT · 2026</span></figcaption>
         </figure></li>
         <li class="wk__c"><figure>
-          <div class="wk__m"><img src="/assets/k2-crea.jpg" alt="Startseite von Studio Bogen: zentrierter Satz „Gestaltung, die man anfassen kann.“ auf hellem Grund, darunter ein großes, abgerundetes Bild eines aufgeschlagenen Katalogs." width="1440" height="810" decoding="async"><canvas aria-hidden="true"></canvas></div>
+          <div class="wk__m"><picture><source media="(max-width:1023px)" srcset="/assets/h-bogen.webp"><img loading="lazy" src="/assets/k2-crea.jpg" alt="Startseite von Studio Bogen: zentrierter Satz „Gestaltung, die man anfassen kann.“ auf hellem Grund, darunter ein großes, abgerundetes Bild eines aufgeschlagenen Katalogs." width="1440" height="810" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
           <figcaption class="mono"><b>STUDIO BOGEN / KREATIVSTUDIO</b><span>KONZEPT · 2026</span></figcaption>
         </figure></li>
         <li class="wk__c"><figure>
-          <div class="wk__m"><img src="/assets/k3-steil.jpg" alt="Startseite der Boulderhalle Steilstück: der Name riesig auf eine fliederfarbene Kletterwand gemalt, darauf gelbe, orange und weiße Klettergriffe." width="1440" height="810" decoding="async"><canvas aria-hidden="true"></canvas></div>
+          <div class="wk__m"><picture><source media="(max-width:1023px)" srcset="/assets/h-steilstueck.webp"><img loading="lazy" src="/assets/k3-steil.jpg" alt="Startseite der Boulderhalle Steilstück: der Name riesig auf eine fliederfarbene Kletterwand gemalt, darauf gelbe, orange und weiße Klettergriffe." width="1440" height="810" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
           <figcaption class="mono"><b>STEILSTÜCK / BOULDERHALLE</b><span>KONZEPT · 2026</span></figcaption>
         </figure></li>
         <li class="wk__c"><figure>
-          <div class="wk__m"><img src="/assets/k3-rille.jpg" alt="Startseite des Plattenladens Leerrille: Überschrift „Erst hören, dann kaufen.“ auf Kobaltblau, rechts eine große Schallplatte, deren Rillen Musikrichtungen tragen." width="1440" height="810" decoding="async"><canvas aria-hidden="true"></canvas></div>
+          <div class="wk__m"><picture><source media="(max-width:1023px)" srcset="/assets/h-leerrille.webp"><img loading="lazy" src="/assets/k3-rille.jpg" alt="Startseite des Plattenladens Leerrille: Überschrift „Erst hören, dann kaufen.“ auf Kobaltblau, rechts eine große Schallplatte, deren Rillen Musikrichtungen tragen." width="1440" height="810" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
           <figcaption class="mono"><b>LEERRILLE / PLATTENLADEN</b><span>KONZEPT · 2026</span></figcaption>
         </figure></li>
       </ul>
@@ -287,18 +303,6 @@ if(r||!ok)return;document.documentElement.classList.add('lade-an')})();</script>
 </footer>
 </div>
 
-<script src="/assets/gsap.min.js"></script>
-<script src="/assets/ScrollTrigger.min.js"></script>
-<script src="/assets/lenis.min.js"></script>
-<script src="/assets/hammer-model.js"></script>
-<script src="/assets/site.js"></script>
-<script src="/assets/einstieg.js"></script>
-<script src="/assets/three.min.js"></script>
-<script src="/assets/hammer.js"></script>
-<script src="/assets/pc.js"></script>
-<script src="/assets/kasse.js"></script>
-<script src="/assets/slogan.js"></script>
-<script src="/assets/geeks3d.js"></script>
-<script src="/assets/geeks.js"></script>
+<script>(document.documentElement.classList.contains('handy')?['handy.js','slogan.js']:['gsap.min.js','ScrollTrigger.min.js','lenis.min.js','hammer-model.js','site.js','einstieg.js','three.min.js','hammer.js','pc.js','kasse.js','slogan.js','geeks3d.js','geeks.js']).forEach(function(f){document.write('<script src="/assets/'+f+'"><\/script>')})</script>
 </body>
 </html>

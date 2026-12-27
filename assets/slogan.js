@@ -1,7 +1,6 @@
 /* Slogan im Footer (25.12., Variante A): Die Wörter starten in groben Pixeln und werden glatt.
    Nur „alte“ bleibt pixelig und wird erst unter der Maus modern. Ohne Skript steht der normale Text da. */
-(function () {
-  var p = document.querySelector('.fw__w p');
+function pixelSatz(p, nurAlte) {
   if (!p || !document.fonts || !('IntersectionObserver' in window)) return;
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var STEPS = [0.21, 0.165, 0.125, 0.088, 0.06, 0.04], OLD = 0.088, words = [];
@@ -38,11 +37,11 @@
       sp.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') to([0.05, 0]); });
       sp.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') to([0.05, OLD]); });
     }
-    draw(RM ? (old ? OLD : 0) : STEPS[0]);
-    return { start: function () { to(old ? STEPS.slice(0, 4) : STEPS.concat(0), delay + 260); }, redraw: function () { draw(cur); } };
+    draw(RM ? (old && !nurAlte ? OLD : 0) : STEPS[nurAlte ? 1 : 0]);
+    return { start: function () { to(nurAlte ? STEPS.slice(1).concat(0) : old ? STEPS.slice(0, 4) : STEPS.concat(0), nurAlte ? 700 : delay + 260); }, redraw: function () { draw(cur); } };
   }
 
-  document.fonts.load('600 60px Geist').then(function () {
+  document.fonts.load((nurAlte ? 400 : 600) + ' 60px Geist').then(function () {
     var n = 0;
     Array.prototype.slice.call(p.childNodes).forEach(function (t) {
       if (t.nodeType !== 3) return;
@@ -50,6 +49,7 @@
       t.nodeValue.split(/(\s+|,)/).forEach(function (w) {
         if (!w) return;
         if (/^(\s+|,)$/.test(w)) { f.appendChild(document.createTextNode(w)); return; }
+        if (nurAlte && w !== 'alte') { f.appendChild(document.createTextNode(w)); return; }
         var sp = document.createElement('span'); sp.className = 'px'; sp.textContent = w; f.appendChild(sp); words.push([sp, w === 'alte', n++]);
       });
       p.replaceChild(f, t);
@@ -58,4 +58,6 @@
     if (!RM) { var io = new IntersectionObserver(function (en) { if (en[en.length - 1].isIntersecting) { io.disconnect(); all.forEach(function (a) { a.start(); }); } }, { threshold: 0.6 }); io.observe(p); }
     window.addEventListener('resize', function () { if (p.clientWidth !== wide) { wide = p.clientWidth; all.forEach(function (a) { a.redraw(); }); } });
   });
-})();
+}
+pixelSatz(document.querySelector('.fw__w p'));
+if (document.documentElement.classList.contains('handy')) pixelSatz(document.querySelector('#svc-h'), true);

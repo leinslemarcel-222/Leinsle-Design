@@ -259,7 +259,7 @@ function build() {
     });
     function load() {                                       /* Bilder nacheinander aufbereiten, damit nichts ruckelt */
       var c = cards.filter(function (q) { return !q.ready && !q.wait; })[0]; if (!c) return;
-      c.wait = true;
+      c.wait = true; c.img.loading = 'eager';
       (c.img.decode ? c.img.decode() : Promise.resolve()).catch(function () { }).then(function () {
         code(c.img, c.i, function (ta) {
         c.mat.uniforms.a.value = ta; renderer.initTexture(ta);

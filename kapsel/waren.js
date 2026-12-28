@@ -1,0 +1,16 @@
+/* Das Sortiment. Alles erfunden, der Laden ist ein Konzept.
+   art: fig (Figuren), kap (Kapseln), dazu (Zubehör). korb: was in den Korb fällt. o/u: die zwei Hälften der Schrift. */
+window.WAREN = [
+  { id: 'tomate', n: 'Tomate', p: 9.5, art: 'fig', bg: '#dff0bd', o: '#d9371f', u: '#8e1d10', korb: [0], s: 'Wird bei jedem Kompliment rot.', d: [['Höhe', '6,5 cm'], ['Material', 'Vinyl, von Hand bemalt'], ['Nummer', '1 von 6']] },
+  { id: 'zitrone', n: 'Zitrone', p: 9.5, art: 'fig', bg: '#e2d8fb', o: '#5b3fb0', u: '#34207a', korb: [1], s: 'Sagt immer, was sie denkt.', d: [['Höhe', '6,8 cm'], ['Material', 'Vinyl, von Hand bemalt'], ['Nummer', '2 von 6']] },
+  { id: 'kapsel', n: 'Kapsel', p: 5, art: 'kap', bg: '#d3ecf4', o: '#1c6e86', u: '#0f4456', korb: ['k'], s: 'Eine Figur, aber welche? Nummer sechs gibt es nur so.', d: [['Größe', '9 cm'], ['Drin', 'Eine von sechs Figuren'], ['Nummer sechs', 'In jeder zwölften Kapsel']] },
+  { id: 'aubergine', n: 'Aubergine', p: 9.5, art: 'fig', bg: '#ffdbe5', o: '#5a28a0', u: '#371466', korb: [2], s: 'Trägt Lila, auch im Hochsommer.', d: [['Höhe', '8 cm'], ['Material', 'Vinyl, von Hand bemalt'], ['Nummer', '3 von 6']] },
+  { id: 'radieschen', n: 'Radieschen', p: 9.5, art: 'fig', bg: '#d3ecf4', o: '#dc1f66', u: '#8c0f3f', korb: [3], s: 'Sieht süß aus. Ist es nicht.', d: [['Höhe', '8,2 cm'], ['Material', 'Vinyl, von Hand bemalt'], ['Nummer', '4 von 6']] },
+  { id: 'kasten', n: 'Setzkasten', p: 24, art: 'dazu', bg: '#dff0bd', o: '#2f7d4b', u: '#143a2a', korb: ['b'], s: 'Sechs Fächer. Das leere erinnert dich daran, wer noch fehlt.', d: [['Maße', '26 × 19 × 8 cm'], ['Material', 'Birke, weiß lackiert'], ['Drin', 'Figuren nicht dabei']] },
+  { id: 'pilz', n: 'Pilz', p: 9.5, art: 'fig', bg: '#e2d8fb', o: '#c4542b', u: '#7a2c12', korb: [4], s: 'Geht nur bei Regen raus.', d: [['Höhe', '7 cm'], ['Material', 'Vinyl, von Hand bemalt'], ['Nummer', '5 von 6']] },
+  { id: 'anh0', n: 'Tomate zum Anhängen', kurz: 'Anhänger', p: 6, art: 'dazu', bg: '#dff0bd', o: '#d9371f', u: '#8e1d10', korb: [0], s: 'Passt auf den Schlüssel auf. Meistens.', d: [['Höhe', '3,5 cm'], ['Material', 'Vinyl, Ring aus Stahl'], ['Gewicht', '14 g']] },
+  { id: 'fuenf', n: 'Alle fünf', p: 42, art: 'fig', bg: '#ffdbe5', o: '#2f7d4b', u: '#143a2a', korb: [0, 1, 2, 3, 4], s: 'Für alle, die sich nicht entscheiden können.', d: [['Drin', 'Nummer eins bis fünf'], ['Einzeln', '47,50 €'], ['Material', 'Vinyl, von Hand bemalt']] },
+  { id: 'anh3', n: 'Radieschen zum Anhängen', kurz: 'Anhänger', p: 6, art: 'dazu', bg: '#d3ecf4', o: '#dc1f66', u: '#8c0f3f', korb: [3], s: 'Baumelt gern und viel.', d: [['Höhe', '4 cm'], ['Material', 'Vinyl, Ring aus Stahl'], ['Gewicht', '15 g']] },
+  { id: 'drei', n: 'Drei Kapseln', p: 14, art: 'kap', bg: '#e2d8fb', o: '#5b3fb0', u: '#34207a', korb: ['k', 'k', 'k'], s: 'Drei Versuche. Doppelte kannst du samstags tauschen.', d: [['Größe', 'Je 9 cm'], ['Drin', 'Drei von sechs Figuren'], ['Einzeln', '15,00 €']] },
+  { id: 'riese', n: 'Riesentomate', p: 48, art: 'fig', bg: '#dff0bd', o: '#d9371f', u: '#8e1d10', korb: [0, 0], s: 'Dieselbe Tomate, nur mit mehr Selbstbewusstsein.', d: [['Höhe', '22 cm'], ['Material', 'Vinyl, von Hand bemalt'], ['Gewicht', '1,1 kg']] }
+];

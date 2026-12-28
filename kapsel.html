@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kapsel. Gemüse, das zurückguckt.</title>
+<meta name="description" content="Kleine Sammelfiguren aus Vinyl. Ein Konzept, diesen Laden gibt es nicht."><meta name="robots" content="noindex">
+<link rel="preload" href="/assets/f4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="/assets/icon.png"><link rel="stylesheet" href="/kapsel/stil.css"></head>
+<body><a class="weg" href="#regal" data-hin="regal">Zum Regal</a>
+<header class="kopf"><nav aria-label="Hauptnavigation"><a href="#regal" data-hin="regal">Figuren</a><a href="#probe" data-hin="probe">Kapseln</a><a href="#tausch" data-hin="tausch">Tauschtag</a></nav>
+<a class="logo an" href="#oben" data-hin="oben" aria-label="kapsel, zum Anfang" data-v="kapsel"></a>
+<button class="kopf__k" type="button" aria-haspopup="dialog">Korb<span class="schale"><b>0</b></span></button></header>
+<canvas id="b" aria-hidden="true"></canvas>
+<main>
+<section class="hero"><div class="hero__t"><h1 aria-label="Gemüse, das zurückguckt." data-v="Gemüse, das|zurückguckt."></h1>
+ <div class="hero__p"><p>Kleine Sammelfiguren aus Vinyl. Fünf kannst du dir aussuchen, die sechste nicht.</p><a class="kk" href="#regal" data-hin="regal"><span>Aussuchen</span><b>ab 5 €</b></a></div></div>
+ <div class="hero__b"></div></section>
+<section id="regal"><h2 class="sr">Alle Artikel</h2>
+ <div class="wahl" role="group" aria-label="Regal filtern"><button type="button" data-f="alle" aria-pressed="true">Alles</button><button type="button" data-f="fig" aria-pressed="false">Figuren</button><button type="button" data-f="kap" aria-pressed="false">Kapseln</button><button type="button" data-f="dazu" aria-pressed="false">Zubehör</button></div>
+ <ul class="regal" data-f="alle"></ul></section>
+<section class="probe" id="probe"><div class="probe__t"><h2 aria-label="Lieber überraschen lassen?" data-v="Lieber|überraschen|lassen?"></h2>
+ <p>In jeder Kapsel steckt eine der sechs Figuren. Drehen darfst du hier umsonst, behalten kostet fünf Euro.</p>
+ <button class="kk zieh" type="button"><span>Kapsel in den Korb</span><b>5,00 €</b></button><p class="ergebnis" aria-live="polite"></p></div><div class="probe__b"></div></section>
+<section class="tausch" id="tausch"><div class="tausch__t"><h2 aria-label="Samstags wird getauscht." data-v="Samstags wird|getauscht."></h2><p>Doppelte einpacken und vorbeikommen. Ab elf Uhr am langen Tisch im Laden, eins gegen eins, ohne Geld.</p></div><div class="tausch__b"></div></section>
+</main>
+<footer><dl><div><dt>Laden</dt><dd>Gartengasse 9<br>Dienstag bis Samstag<br>12 bis 19 Uhr</dd></div><div><dt>Versand</dt><dd>3,90 € mit der Post<br>Ab 40 € geschenkt<br>Kommt in zwei bis drei Tagen</dd></div><div><dt>Rückgabe</dt><dd>30 Tage Zeit<br>Kapseln nur ungeöffnet<br>Porto zahlen wir</dd></div></dl><p><a href="/#arbeit" aria-label="Konzept von Leinsle Design, zurück zu den Referenzen" style="color:inherit;pointer-events:auto;text-decoration:underline;text-underline-offset:.2em">Konzept</a>. Den Laden gibt es nicht, die Figuren auch nicht.</p></footer>
+<button class="griff" type="button" aria-label="Am Griff drehen und eine Kapsel probieren"></button>
+<div class="produkt" role="dialog" aria-modal="true" aria-label="Produkt" data-lenis-prevent hidden><div class="produkt__b"></div><div class="produkt__t">
+ <button class="produkt__x" type="button">Zurück zum Regal</button>
+ <div class="produkt__m"><h2 class="w"></h2><p class="produkt__s"></p><div class="kauf"><span class="stueck"><button type="button" data-d="-1" aria-label="Eins weniger"></button><b>1</b><button type="button" data-d="1" aria-label="Eins mehr"></button></span><button class="kk" type="button"><span>In den Korb</span><b></b></button></div><dl></dl></div>
+ <a class="weiter" href="#"><span>Daneben steht</span><b></b></a></div></div>
+<div class="schleier"></div>
+<aside class="korb" role="dialog" aria-modal="true" aria-label="Korb" data-lenis-prevent><div class="korb__o"><canvas class="korb__b" aria-hidden="true"></canvas><button class="korb__x" type="button">Schließen</button></div>
+ <div class="korb__leer"><p>Noch nichts drin.</p><button type="button">Zum Regal</button></div><ul class="korb__l"></ul>
+ <div class="korb__f"><p><span>Versand</span><span data-v0></span></p><p class="summe"><span>Zusammen</span><span data-s0></span></p><button class="kasse" type="button">Zur Kasse</button><p class="korb__zu" aria-live="polite"></p></div></aside>
+<p class="sr sage" aria-live="polite"></p>
+<script src="/assets/three.min.js"></script><script src="/assets/lenis.min.js"></script>
+<script src="/kapsel/schrift.js"></script><script src="/kapsel/figuren.js"></script><script src="/kapsel/waren.js"></script><script src="/kapsel/buehne.js"></script><script src="/kapsel/ton.js"></script><script src="/kapsel/laden.js"></script>
+</body></html>

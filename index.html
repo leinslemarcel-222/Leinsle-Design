@@ -34,6 +34,7 @@
 <link rel="preload" as="script" href="/assets/hammer.js" media="(min-width:1024px)">
 <link rel="preload" as="script" href="/assets/pc.js" media="(min-width:1024px)">
 <link rel="preload" as="script" href="/assets/kasse.js" media="(min-width:1024px)">
+<link rel="preload" as="script" href="/assets/kontakt.js" media="(min-width:1024px)">
 <link rel="preload" as="script" href="/assets/slogan.js" media="(min-width:1024px)">
 <link rel="preload" as="script" href="/assets/geeks3d.js" media="(min-width:1024px)">
 <link rel="preload" as="script" href="/assets/geeks.js" media="(min-width:1024px)">
@@ -209,16 +210,21 @@
   <section class="pr" id="preise" data-tone="paper" aria-labelledby="till-h">
   <canvas class="seam seam--bot" aria-hidden="true"></canvas>
   <p class="kt__k till__k mono"><i aria-hidden="true"></i>PREISE</p>
-<ul class="pr__n">
-    <li class="pr__i pr__i--l" style="--y:23.2;--e:20.2;--t:.3s"><p class="pr__b">AB 200 €</p><h3 class="pr__t">Hier geht es los</h3><p class="pr__d">Ab diesem Preis fange ich an. Die Mehrwertsteuer ist schon drin.</p></li>
-    <li class="pr__i pr__i--r" style="--y:38;--e:11.6;--t:.55s"><p class="pr__b">LEISTUNGEN</p><h3 class="pr__t">Alles oder nur ein Teil</h3><p class="pr__d">Eine komplett neue Website oder nur das, was an Ihrer alten nicht mehr passt.</p></li>
-    <li class="pr__i pr__i--l" style="--y:55.2;--e:18.6;--t:.8s"><p class="pr__b">AUF ANFRAGE</p><h3 class="pr__t">Hängt vom Projekt ab</h3><p class="pr__d">Wie viele Seiten? Mit Shop oder Buchung? Oder eine App? Schreiben Sie mir kurz, dann <a href="#kontakt" data-to="kontakt">nenne ich Ihnen den Preis</a>.</p></li>
-  </ul>
+<div class="pr__n">
+    <svg class="pk__l" aria-hidden="true"></svg>
+    <ul class="pk__u">
+      <li class="pk pk--l" style="--y:22"><div class="pk__z"><h3>Onepager</h3><p class="pk__p">200 €</p></div><p class="pk__d">Eine Seite, auf der alles Wichtige steht.</p></li>
+      <li class="pk pk--r" style="--y:22"><div class="pk__z"><h3>Website</h3><p class="pk__p">349 €</p></div><p class="pk__d">Bis zu 5 Seiten, zum Beispiel Start, Leistungen, Über mich und Kontakt.</p></li>
+      <li class="pk pk--l" style="--y:47"><div class="pk__z"><h3>Website groß</h3><p class="pk__p">499 €</p></div><p class="pk__d">Bis zu 10 Seiten, wenn Sie mehr zu zeigen haben.</p></li>
+      <li class="pk pk--r" style="--y:47"><div class="pk__z"><h3>Nach Maß</h3><p class="pk__p">auf Anfrage</p></div><p class="pk__d">Shop, Buchung, App oder die Überarbeitung Ihrer alten Website. <a href="#kontakt" data-to="kontakt">Schreiben Sie mir kurz.</a></p></li>
+    </ul>
+    <div class="pk__f"><p>Impressum und Datenschutz zählen nicht als Seite.</p><p>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p></div>
+  </div>
 <div class="pr__trk"><i class="pr__mark" id="arbeit" aria-hidden="true"></i><div class="till" data-flip>
     
     <canvas aria-hidden="true"></canvas>
-    <div class="hk" aria-hidden="true"><div class="hk__p"><img src="/assets/h-bon.webp" alt="" width="700" height="1145" loading="lazy" decoding="async"></div><img class="hk__k" src="/assets/h-kasse.webp" alt="" width="940" height="598" loading="lazy" decoding="async"><canvas class="hk__a" width="680" height="84"></canvas></div>
-    <div class="till__t"><h2 id="till-h">Leistungen ab 200 € inkl. MwSt.</h2><p>Neue Website, Neugestaltung, Überarbeitung, Planung, Design, Programmierung, Handy-Ansicht, SEO, Veröffentlichung, Betreuung</p><p>Apps auf Anfrage</p><p>Endpreis auf Anfrage</p></div>
+    <div class="hk" aria-hidden="true"><div class="hk__p"><img src="/assets/h-bon2.webp" alt="" width="700" height="1145" loading="lazy" decoding="async"></div><img class="hk__k" src="/assets/h-kasse.webp" alt="" width="940" height="598" loading="lazy" decoding="async"><canvas class="hk__a" width="680" height="84"></canvas></div>
+    <div class="till__t"><h2 id="till-h">Websites ab 200 €</h2><p>Onepager 200 €. Website bis 5 Seiten 349 €. Website bis 10 Seiten 499 €. Shop, Buchung, App und Überarbeitung auf Anfrage.</p><p>Immer dabei: Design und Programmierung, Handy-Ansicht, Veröffentlichung, zwei Korrekturrunden.</p></div>
   </div>
   
 </div>
@@ -231,14 +237,14 @@ if(r||!ok||document.documentElement.classList.contains('handy'))return;document.
         <h2 class="wk__k mono" id="wk-h">REFERENZEN</h2>
       </div>
       <ul class="wk__g">
-        <li class="wk__c"><figure>
-          <div class="wk__m"><picture><source media="(max-width:1023px)" srcset="/assets/h-mahlwerk.webp"><img loading="lazy" src="/assets/k2-cafe.jpg" alt="Startseite der Kaffeebar Mahlwerk: riesige, teils durchscheinende Wortmarke über einem Foto, in dem frisch geröstete Bohnen aus dem Röster in die Kühlwanne fallen, unten zwei Produktkarten mit Preis." width="1440" height="810" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
-          <figcaption class="mono"><b>MAHLWERK / KAFFEEBAR</b><span>KONZEPT · 2026</span></figcaption>
-        </figure></li>
-        <li class="wk__c"><figure>
-          <div class="wk__m"><picture><source media="(max-width:1023px)" srcset="/assets/h-kapsel.webp"><img loading="lazy" src="/assets/k2-toy.jpg" alt="Startseite des Figurenladens kapsel: Überschrift „Bohnen“, darunter eine rote Vinylfigur in Tomatenform zwischen den Hälften einer geöffneten Kapsel." width="1440" height="810" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
-          <figcaption class="mono"><b>KAPSEL / FIGURENSHOP</b><span>KONZEPT · 2026</span></figcaption>
-        </figure></li>
+        <li class="wk__c"><a class="wk__a" href="/mahlwerk" target="_blank" rel="noopener" aria-label="MAHLWERK, Konzept-Website in neuem Tab öffnen"><figure>
+          <div class="wk__m"><picture><source media="(max-width:1023px)" srcset="/assets/h-mahlwerk.webp?2"><img loading="lazy" src="/assets/k4-mahlwerk.jpg" alt="Startseite der Kaffeebar Mahlwerk: der Name aus hunderten Kaffeebohnen gelegt, auf hellem Graublau." width="1440" height="810" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
+          <figcaption class="mono"><b>MAHLWERK / KAFFEEBAR<svg class="wk__z" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></b><span>KONZEPT · 2026</span></figcaption>
+        </figure></a></li>
+        <li class="wk__c"><a class="wk__a" href="/kapsel" target="_blank" rel="noopener" aria-label="KAPSEL, Konzept-Website in neuem Tab öffnen"><figure>
+          <div class="wk__m"><picture><source media="(max-width:1023px)" srcset="/assets/h-kapsel.webp?2"><img loading="lazy" src="/assets/k4-kapsel.jpg" alt="Startseite des Figurenladens kapsel: Überschrift „Gemüse, das zurückguckt.“ auf Pistaziengrün, darunter sechs kleine Vinylfiguren in einer Reihe." width="1440" height="810" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
+          <figcaption class="mono"><b>KAPSEL / FIGURENSHOP<svg class="wk__z" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></b><span>KONZEPT · 2026</span></figcaption>
+        </figure></a></li>
         <li class="wk__c"><figure>
           <div class="wk__m"><picture><source media="(max-width:1023px)" srcset="/assets/h-halden.webp"><img loading="lazy" src="/assets/k2-cons.jpg" alt="Startseite der Halden Beratung: Überschrift „Der Weg ist selten gerade. Wir gehen ihn mit Ihnen.“ über einer Lichtspur, die sich abends durch Weinberge windet, unten drei Karten mit aktuellen Mandaten." width="1440" height="810" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
           <figcaption class="mono"><b>HALDEN BERATUNG / CONSULTING</b><span>KONZEPT · 2026</span></figcaption>
@@ -247,14 +253,14 @@ if(r||!ok||document.documentElement.classList.contains('handy'))return;document.
           <div class="wk__m"><picture><source media="(max-width:1023px)" srcset="/assets/h-bogen.webp"><img loading="lazy" src="/assets/k2-crea.jpg" alt="Startseite von Studio Bogen: zentrierter Satz „Gestaltung, die man anfassen kann.“ auf hellem Grund, darunter ein großes, abgerundetes Bild eines aufgeschlagenen Katalogs." width="1440" height="810" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
           <figcaption class="mono"><b>STUDIO BOGEN / KREATIVSTUDIO</b><span>KONZEPT · 2026</span></figcaption>
         </figure></li>
-        <li class="wk__c"><figure>
-          <div class="wk__m"><picture><source media="(max-width:1023px)" srcset="/assets/h-steilstueck.webp"><img loading="lazy" src="/assets/k3-steil.jpg" alt="Startseite der Boulderhalle Steilstück: der Name riesig auf eine fliederfarbene Kletterwand gemalt, darauf gelbe, orange und weiße Klettergriffe." width="1440" height="810" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
-          <figcaption class="mono"><b>STEILSTÜCK / BOULDERHALLE</b><span>KONZEPT · 2026</span></figcaption>
-        </figure></li>
-        <li class="wk__c"><figure>
-          <div class="wk__m"><picture><source media="(max-width:1023px)" srcset="/assets/h-leerrille.webp"><img loading="lazy" src="/assets/k3-rille.jpg" alt="Startseite des Plattenladens Leerrille: Überschrift „Erst hören, dann kaufen.“ auf Kobaltblau, rechts eine große Schallplatte, deren Rillen Musikrichtungen tragen." width="1440" height="810" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
-          <figcaption class="mono"><b>LEERRILLE / PLATTENLADEN</b><span>KONZEPT · 2026</span></figcaption>
-        </figure></li>
+        <li class="wk__c"><a class="wk__a" href="/steilstueck" target="_blank" rel="noopener" aria-label="STEILSTÜCK, Konzept-Website in neuem Tab öffnen"><figure>
+          <div class="wk__m"><picture><source media="(max-width:1023px)" srcset="/assets/h-steilstueck.webp?2"><img loading="lazy" src="/assets/k4-steilstueck.jpg" alt="Startseite der Boulderhalle Steilstück: der Name riesig auf einer fliederfarbenen Kletterwand, an bunten Griffen hängt eine Kletterfigur." width="1440" height="810" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
+          <figcaption class="mono"><b>STEILSTÜCK / BOULDERHALLE<svg class="wk__z" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></b><span>KONZEPT · 2026</span></figcaption>
+        </figure></a></li>
+        <li class="wk__c"><a class="wk__a" href="/leerrille" target="_blank" rel="noopener" aria-label="LEERRILLE, Konzept-Website in neuem Tab öffnen"><figure>
+          <div class="wk__m"><picture><source media="(max-width:1023px)" srcset="/assets/h-leerrille.webp?2"><img loading="lazy" src="/assets/k4-leerrille.jpg" alt="Startseite des Plattenladens Leerrille: Überschrift „Erst hören, dann kaufen.“ auf Kobaltblau, rechts eine große Schallplatte, deren Rillen Musikrichtungen tragen." width="1440" height="810" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
+          <figcaption class="mono"><b>LEERRILLE / PLATTENLADEN<svg class="wk__z" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></b><span>KONZEPT · 2026</span></figcaption>
+        </figure></a></li>
       </ul>
     </div>
     <div class="wk__tip mono" aria-hidden="true">
@@ -264,12 +270,15 @@ if(r||!ok||document.documentElement.classList.contains('handy'))return;document.
     </div>
   </section>
   <section class="kt" id="kontakt" data-tone="paper" aria-labelledby="kt-h">
+    <div class="kt__st">
     <div class="kt__in">
       <div class="kt__top mono">
         <p class="kt__k"><i aria-hidden="true"></i>KONTAKT</p>
       </div>
-      <!-- 24.12.: Überschrift aus grünen Nullen und Einsen (Canvas), ohne Skript als grüne Schrift -->
+      <!-- 28.12.: Die Überschrift entsteht aus den Zeichen des Porträts (kontakt.js), ohne Skript als grüne Schrift -->
       <h2 class="kt__h" id="kt-h"><span class="kt__l">Schreiben</span> <span class="kt__l">Sie mir.</span></h2>
+      <div class="kt__ich"><p>Ich bin Marcel, 28 Jahre alt und seit zehn Jahren in der Informatik tätig.</p><p>Ich habe eine Ausbildung absolviert, Wirtschaftsinformatik studiert und verschiedene Zertifikate erworben.</p></div>
+      <div class="kt__u">
       <a class="kt__mail" href="mailto:advertising.leinsle@gmail.com?subject=Anfrage" data-mail><span class="kt__addr">advertising.leinsle<wbr>@gmail.com</span><svg class="kt__arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
       <a class="kt__tel" href="tel:+4915735700684" aria-label="Anrufen: +49 157 35700684">+49 157 35700684<i class="btn__dot" aria-hidden="true"></i></a>
       <!-- Enter-Taste wie am alten Rechner: gibt bei Berührung nach, drückt sich beim Klick durch -->
@@ -284,6 +293,10 @@ if(r||!ok||document.documentElement.classList.contains('handy'))return;document.
         </a>
         <p class="sr" id="kt-keyn">Öffnet Ihr E-Mail-Programm</p>
       </div>
+      </div>
+      <div class="kt__b"><picture><source media="(max-width:1023px)" srcset="/assets/h-portraet.webp"><img src="/assets/portraet.webp" alt="Porträt von Marcel Leinsle" width="1121" height="1403" loading="lazy" decoding="async"></picture></div>
+    </div>
+    <canvas class="kt__cv" aria-hidden="true"></canvas>
     </div>
   </section>
 </div>
@@ -303,6 +316,6 @@ if(r||!ok||document.documentElement.classList.contains('handy'))return;document.
 </footer>
 </div>
 
-<script>(document.documentElement.classList.contains('handy')?['handy.js','slogan.js']:['gsap.min.js','ScrollTrigger.min.js','lenis.min.js','hammer-model.js','site.js','einstieg.js','three.min.js','hammer.js','pc.js','kasse.js','slogan.js','geeks3d.js','geeks.js']).forEach(function(f){document.write('<script src="/assets/'+f+'"><\/script>')})</script>
+<script>(document.documentElement.classList.contains('handy')?['handy.js','kontakt.js','slogan.js']:['gsap.min.js','ScrollTrigger.min.js','lenis.min.js','hammer-model.js','site.js','einstieg.js','three.min.js','hammer.js','pc.js','kasse.js','kontakt.js','slogan.js','geeks3d.js','geeks.js']).forEach(function(f){document.write('<script src="/assets/'+f+'"><\/script>')})</script>
 </body>
 </html>

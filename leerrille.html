@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leerrille. Erst hören, dann kaufen.</title>
+<meta name="description" content="Plattenladen mit drei Plattenspielern, sechs Kopfhörern und einem Sofa. Ein Konzept, diesen Laden gibt es nicht."><meta name="robots" content="noindex">
+<link rel="preload" href="/assets/d0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="/assets/icon.png"><link rel="stylesheet" href="/leerrille/stil.css"></head>
+<body><a class="weg" href="#fach">Zum Inhalt</a>
+<header class="kopf"><a class="logo" href="#start" aria-label="Leerrille, zum Anfang" data-v="Leerrille"></a>
+<nav aria-label="Hauptnavigation"><a href="#fach">Im Fach</a><a href="#ankauf">Ankauf</a><a href="#laden">Laden</a></nav>
+<button class="ton" type="button" aria-pressed="false"><span class="ton__w" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ton__t">Ton an</span></button></header>
+<canvas id="b" aria-hidden="true"></canvas>
+<main>
+<section class="s held" id="start"><div class="bg"></div>
+ <div class="held__i"><h1 aria-label="Erst hören, dann kaufen."><span data-r="Erst"></span><span data-r="hören,"></span><span data-r="dann"></span><span data-r="kaufen."></span></h1></div>
+ <div class="wahl" role="group" aria-label="Musikrichtung anhören"></div>
+</section>
+<section class="s rille" id="rille"><div class="bg"></div><div class="halt">
+ <p class="satz" aria-label="Eine Seite, eine Rille."><span class="z"><span data-v="Eine Seite,"></span></span><span class="z"><span data-v="eine Rille."></span></span></p>
+ <p class="satz" aria-label="Links hörst du links, rechts rechts."><span class="z"><span data-v="Links hörst du links,"></span></span><span class="z"><span data-v="rechts rechts."></span></span></p>
+ <p class="satz"><span class="z"><span data-v="Du fährst gerade"></span></span><span class="z"><span data-genre></span></span></p>
+ <div class="neben"><p>Rund 450 Meter lang, wenn man sie abwickelt.</p><p>Jede Wand trägt einen Lautsprecher.</p><p data-innen></p></div>
+</div></section>
+<section class="s fach" id="fach" aria-label="Diese Woche im Fach"><div class="bg"></div><div class="hinten titel" aria-hidden="true"></div><div class="halt info"></div></section>
+<section class="s ankauf" id="ankauf"><div class="bg"></div><div class="hinten"><div class="zahl" aria-hidden="true"></div></div><div class="halt">
+ <h2 class="sr">Ankauf: Wir kaufen deine Platten</h2>
+ <div class="rat"><p aria-label="Bring sie in der Tüte."><span class="z"><span data-v="Bring sie"></span></span><span class="z"><span data-v="in der Tüte."></span></span></p><p aria-label="Nimm das Auto."><span class="z"><span data-v="Nimm"></span></span><span class="z"><span data-v="das Auto."></span></span></p><p aria-label="Bleib sitzen. Wir kommen."><span class="z"><span data-v="Bleib sitzen."></span></span><span class="z"><span data-v="Wir kommen."></span></span></p></div>
+ <p class="klein">Wir hören jede an und zahlen bar.<br>Volksmusik nehmen wir auch. Leise.</p>
+</div></section>
+<section class="s laden" id="laden"><div class="bg"></div><div class="halt"><div class="etikett">
+ <h2 aria-label="Komm rum."><span class="z"><span data-v="Komm rum."></span></span></h2>
+ <p class="seite" aria-hidden="true"><span>Seite B</span><span>33 U/min</span></p>
+ <dl><div><dt>Dienstag bis Freitag</dt><dd>11 bis 19 Uhr</dd></div><div><dt>Samstag</dt><dd>10 bis 16 Uhr</dd></div><div><dt>Kanalstraße 14</dt><dd>durch den Hof</dd></div></dl>
+ <button class="um" type="button">Platte umdrehen</button></div>
+ <p class="fuss"><a href="/#arbeit" aria-label="Konzept von Leinsle Design, zurück zu den Referenzen" style="color:inherit;pointer-events:auto;text-decoration:underline;text-underline-offset:.2em">Konzept</a>. Den Laden gibt es nicht, die Musik schon.</p></div></section>
+</main>
+<script src="/assets/three.min.js"></script><script src="/assets/lenis.min.js"></script>
+<script src="/leerrille/schrift.js"></script><script src="/leerrille/ton.js"></script><script src="/leerrille/huellen.js"></script><script src="/leerrille/bild.js"></script><script src="/leerrille/ablauf.js"></script>
+</body></html>

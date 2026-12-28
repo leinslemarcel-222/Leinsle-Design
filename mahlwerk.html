@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahlwerk. Kaffeebar und Rösterei.</title>
+<meta name="description" content="Kaffeebar mit eigener Rösterei. Ein Konzept, diesen Laden gibt es nicht."><meta name="robots" content="noindex">
+<link rel="preload" href="/assets/d0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="/assets/icon.png"><link rel="stylesheet" href="/mahlwerk/stil.css"></head>
+<!-- Foto Rösterei: Yanapi Senaud, Unsplash (6HR8vpjYUHo), Unsplash-Lizenz. Schrift: Archivo, SIL OFL. -->
+<body><a class="weg" href="#mahlen" data-hin="mahlen">Zu den Bohnen</a>
+<header class="kopf"><a class="logo" href="#oben" data-hin="oben" aria-label="Mahlwerk, zum Anfang">Mahlwerk</a>
+<nav aria-label="Hauptnavigation"><a href="#roesten" data-hin="roesten">Rösten</a><a href="#mahlen" data-hin="mahlen">Bohnen</a><a href="#karte" data-hin="karte">Karte</a><a href="#da" data-hin="da">Zeiten</a></nav>
+<button class="korb" type="button" aria-expanded="false" aria-controls="tasche">Tüte <b>0</b></button></header>
+<aside id="tasche" aria-label="Deine Tüte" inert><ul></ul><p class="leer">Noch nichts drin.</p><div class="ta__s"><span>Zusammen</span><b></b></div><button class="kn" type="button">Dienstag abholen</button></aside>
+<canvas id="b" aria-hidden="true"></canvas>
+<main>
+<section class="held"><h1 class="sr">Mahlwerk, Kaffeebar und Rösterei</h1><div class="held__f"><p>Kaffeebar mit eigener Rösterei.<br>Gemahlen wird, wenn du bestellst.</p><a class="kn" href="#mahlen" data-hin="mahlen">Bohnen ab 12 €</a></div></section>
+<section class="roest" id="roesten"><div class="roest__k"><h2>Grün rein,<br>braun raus</h2><div class="grad" aria-hidden="true"><b>20</b><span>Grad</span></div><div class="sorten" aria-live="polite">
+ <article><h3>Roh</h3><p>Riecht nach Heu.<br>Schmeckt nach nichts.</p></article>
+ <article><h3>Guji</h3><p>Hell geröstet, aus Äthiopien.<br>Bergamotte und Pfirsich.</p><button class="kn" type="button" data-sorte="0">14,50 €, ansehen</button></article>
+ <article><h3>Hinterhof</h3><p>Mittel geröstet, unsere Hausmischung.<br>Kakao und Haselnuss.</p><button class="kn" type="button" data-sorte="1">12,00 €, ansehen</button></article>
+ <article><h3>Nachtschicht</h3><p>Dunkel geröstet, für die Mokkakanne.<br>Lakritz und Rum.</p><button class="kn" type="button" data-sorte="2">12,50 €, ansehen</button></article></div>
+ <div class="skala"><i></i><button type="button">Roh</button><button type="button">Hell</button><button type="button">Mittel</button><button type="button">Dunkel</button></div></div></section>
+<section class="mahl" id="mahlen"><h2>Erst gemahlen,<br>wenn du bestellst</h2><div class="wahl wahl--a"><h3>Womit kochst du?</h3><div role="group" aria-label="Mahlgrad"></div></div><div class="buehne"></div><div class="wahl wahl--s"><h3>Was trinkst du?</h3><div role="group" aria-label="Sorte"></div></div><div class="mahl__f"><div class="menge" role="group" aria-label="Menge"></div><button class="kn" type="button"></button></div></section>
+<section class="karte" id="karte"><h2>An der Bar</h2><ul></ul><div class="glas"><span></span><span></span><span></span></div></section>
+<section class="hof" id="hof"><img src="/assets/roast.jpg" alt="Frisch geröstete Bohnen laufen aus der Trommel ins Kühlsieb" loading="lazy"><h2>Dienstag<br>ist Rösttag</h2><p>Der Röster steht hinten im Hof und ist älter als wir alle.<br>Ab elf riecht es bis zur Straße. Komm ruhig gucken.</p></section>
+<section class="da" id="da"><div class="da__l"><h2>Setz dich</h2><dl><dt>Montag bis Freitag</dt><dd>7:30 bis 18 Uhr</dd><dt>Samstag und Sonntag</dt><dd>9 bis 17 Uhr</dd></dl></div><div class="da__t"></div><div class="da__r"><p>Mühlgasse 4<br>Durch die Einfahrt, immer der Nase nach.</p><p>24 Plätze drinnen, 12 im Hof.<br>Reservieren muss niemand.</p></div><footer><span>Mahlwerk</span><span><a href="/#arbeit" aria-label="Konzept von Leinsle Design, zurück zu den Referenzen" style="color:inherit;pointer-events:auto;text-decoration:underline;text-underline-offset:.2em">Konzept</a>. Diesen Laden gibt es nicht.</span></footer></section>
+</main>
+<script src="/assets/three.min.js"></script><script src="/assets/lenis.min.js"></script>
+<script src="/mahlwerk/bohne.js"></script><script src="/mahlwerk/seite.js"></script>
+</body></html>

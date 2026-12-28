@@ -93,11 +93,13 @@
       var dEnd = dv.getBoundingClientRect().top + window.scrollY + dv.offsetHeight - window.innerHeight;
       if (y < dEnd && y > dEnd - dv.offsetHeight) y = dEnd;
     }
+    if (el.id === 'kontakt') y += Math.max(0, el.offsetHeight - window.innerHeight);   /* 28.12.: direkt zu E-Mail und Telefon */
     halt.weg(y);
     if (instant) { jump(Math.round(y)); return; }
     if (lenis) lenis.scrollTo(y, { duration: Math.min(2.4, 1.1 + Math.abs(y - window.scrollY) / 3200), easing: glide });
     else window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
   }
+  window.LeinsleHin = scrollToEl; window.LeinsleSprung = jump; window.LeinsleKarte = function () { if (lenis) lenis.resize(); buildMap(); };
   function route() {
     var h = decodeURIComponent(location.hash.replace('#', ''));
     closeDock();
@@ -823,87 +825,6 @@
     });
   })();
 
-  /* ---------- 09 Kontakt: „Schreiben Sie mir.“ aus grünen Nullen und Einsen ----------
-     Die echte Überschrift bleibt im Dokument (Screenreader, ohne Skript grün gesetzt).
-     Ihre Buchstabenform wird gerastert, jede Zelle in der Form wird eine Ziffer.
-     Beim ersten Erscheinen bauen sich die Ziffern von links nach rechts auf. */
-  (function contactDigits() {
-    var h = $('.kt__h');
-    if (!h || !window.HTMLCanvasElement) return;
-    var cv = document.createElement('canvas'), ctx = cv.getContext('2d');
-    if (!ctx) return;
-    cv.setAttribute('aria-hidden', 'true'); h.appendChild(cv);
-    var cells = [], W = 0, H = 0, fs = 8, prog = 0, started = false, raf = 0, t0 = 0, DUR = 1200;
-    function build() {
-      var r = h.getBoundingClientRect();
-      W = Math.ceil(r.width); H = Math.ceil(r.height);
-      if (!W || !H) return;
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
-      var cs = getComputedStyle(h), size = parseFloat(cs.fontSize);
-      var m = document.createElement('canvas'); m.width = W; m.height = H;
-      var mc = m.getContext('2d');
-      mc.font = cs.fontWeight + ' ' + size + 'px ' + cs.fontFamily; mc.textBaseline = 'alphabetic';
-      $$('.kt__l', h).forEach(function (l) {
-        var lr = l.getBoundingClientRect(), tm = mc.measureText(l.textContent);
-        var a = tm.fontBoundingBoxAscent || size * .93, d = tm.fontBoundingBoxDescent || size * .22;
-        mc.fillText(l.textContent, lr.left - r.left, lr.top - r.top + (lr.height - (a + d)) / 2 + a);
-      });
-      var px = mc.getImageData(0, 0, W, H).data;
-      fs = Math.max(4.6, size * .041);
-      var cw = fs * .643, ch = fs * .905, seed = 11;
-      function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-      cells = [];
-      for (var y = 0; y < H; y += ch) for (var x = 0; x < W; x += cw) {
-        var sx = Math.round(x + cw * .46), sy = Math.round(y + ch * .53);
-        if (sx >= W || sy >= H || px[(sy * W + sx) * 4 + 3] <= 120) continue;
-        var q = rnd();
-        cells.push({ x: x, y: y, d: q < .5 ? '0' : '1',
-          c: rnd() < .08 ? '#16a34a' : (rnd() < .35 ? '#0f6b33' : '#0b5a2a'),   /* 24.12.: dunkles Grün */
-          t: x / W * .6 + rnd() * .4 });
-      }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      h.classList.add('is-drawn');
-      draw();
-    }
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      ctx.font = '600 ' + fs + 'px "Geist Mono", ui-monospace, monospace'; ctx.textBaseline = 'top';
-      for (var i = 0; i < cells.length; i++) {
-        var c = cells[i];
-        if (c.t > prog) continue;
-        ctx.fillStyle = prog < 1 && prog - c.t < .07 ? '#16a34a' : c.c;   /* helle Kante, wo gerade geschrieben wird */
-        ctx.fillText(c.d, c.x, c.y);
-      }
-    }
-    function tick(now) {
-      if (!t0) t0 = now;
-      prog = Math.min(1, (now - t0) / DUR);
-      draw();
-      raf = prog < 1 ? requestAnimationFrame(tick) : 0;
-    }
-    function start() {
-      if (started) return;
-      started = true;
-      if (reduce || document.hidden) { prog = 1; draw(); return; }
-      raf = requestAnimationFrame(tick);
-    }
-    if (reduce || !('IntersectionObserver' in window)) prog = 1, started = true;
-    else new IntersectionObserver(function (en, ob) {
-      if (en[en.length - 1].isIntersecting) { start(); ob.disconnect(); }
-    }, { threshold: .25 }).observe(h);
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; prog = 1; draw(); }
-    });
-    var rz = 0, lastW = 0;
-    window.addEventListener('resize', function () {
-      clearTimeout(rz);
-      rz = setTimeout(function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; build(); } }, 160);
-    });
-    lastW = window.innerWidth;
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
-    build();
-  })();
   /* ---------- 07 Arbeit: jede Ansicht erst aus Zeichen, beim Zeigen das echte Bild ----------
      Das Bild wird in ein grobes Raster verkleinert; jede Zelle wird ein Zeichen,
      so hell wie die Stelle im Bild. Beim ersten Erscheinen baut es sich zeilenweise auf. */
@@ -1004,7 +925,7 @@
      Ohne Skript oder bei „Bewegung reduzieren“ steht alles sofort da. */
   function reveals() {
     if (!motion || !ST.batch) return;
-    [['.wk__txt > *', 24], ['.wk__c', 40], ['.kt__top, .kt__mail, .kt__tel, .kt__keyw', 24]].forEach(function (g) {
+    [['.wk__txt > *', 24], ['.wk__c', 40]].forEach(function (g) {
       if (!$$(g[0]).length) return;
       gsap.set(g[0], { opacity: 0, y: g[1] });
       ST.batch(g[0], {

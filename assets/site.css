@@ -430,36 +430,14 @@ html.intro-veil .dock, html.intro-veil .map, html.intro-veil .hero > * { opacity
 /* Anmerkungen am Bon (25.12.) */
 .pr { position: relative; background: var(--paper); color: var(--ink); padding-bottom: 64px; }
 .pr__n { list-style: none; margin: 28px 0 0; padding: 0 var(--pad); }
-.pr__i { padding: 16px 0 18px; border-top: 1px dashed #bdb8ac; }
-.pr__b { font: 500 12px/1 var(--mono); letter-spacing: .02em; color: #0b6a30; }
-.pr__t { margin-top: 10px; font: 500 21px/1.15 var(--f); letter-spacing: -0.025em; }
-.pr__d { margin-top: 6px; font-size: 15.75px; line-height: 1.38; color: #5d5a54; }
-.pr__d a { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--dot); text-decoration-thickness: 2px; text-underline-offset: 4px; white-space: nowrap; }
-.pr__d a:hover { color: #000; text-decoration-thickness: 3px; }
 @media (min-width: 700px) and (max-width: 1023px), (min-width: 700px) and (max-aspect-ratio: 5/4) { .pr__n { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; } }
 /* Breit: jede Anmerkung steht auf Höhe ihrer Zeile, eine Linie führt zum Bon. Maße in vh, weil die Kasse mit der Höhe wächst */
 @media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
   .pr { height: 100vh; min-height: 640px; padding: 0; --h: max(1vh, 6.4px); }
   .pr .till { position: absolute; inset: 0; height: 100%; min-height: 0; }
   .pr__n { margin: 0; padding: 0; }
-  .pr__i { position: absolute; top: calc(var(--y) * var(--h)); border: 0; padding: 14px 0 0; --w: calc(50vw - 80px - var(--e) * var(--h)); width: var(--w); }
-  .pr__i--l { left: 80px; } .pr__i--r { right: 80px; }
-  .pr__i::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: #8f8a7e; transition: transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: var(--t); }
-  .pr__i--l::before { transform-origin: left; } .pr__i--r::before { transform-origin: right; }
-  .pr__i::after { content: ''; position: absolute; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--dot); transition: transform .4s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--t) + .55s); }
-  .pr__i--l::after { right: -3px; } .pr__i--r::after { left: -3px; }
-  .js .pr:not(.is-on) .pr__i::before { transform: scaleX(0); }
-  .js .pr:not(.is-on) .pr__i::after { transform: scale(0); }
-  .pr__b { display: none; }
-  .pr__t { margin: 0; font-size: clamp(20px, 1.7vw, 26px); }
-  .pr__d { max-width: min(19em, calc(50vw - 80px - 33 * var(--h))); }
-  .pr__i--r .pr__d { max-width: none; }
-  .pr__t, .pr__d { transition: opacity .6s, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--t) + .2s); }
-  .js .pr:not(.is-on) .pr__t, .js .pr:not(.is-on) .pr__d { opacity: 0; transform: translateY(8px); }
-  .pr__i--r > * { margin-left: auto; width: min(100%, 300px); }
 }
 @media (min-width: 1024px) and (max-aspect-ratio: 5/4) { .pr__n { padding: 0 80px; } }
-@media (prefers-reduced-motion: reduce) { .pr__i::before, .pr__i::after, .pr__t, .pr__d { transition: none !important; } }
 /* Kante Leistungen/Preise (25.12.): sitzt genau auf der Grenze, darueber und darunter gleich viel Luft */
 .pr .seam { top: -44px; bottom: auto; height: 108px; z-index: 1; }
 @media (max-width: 1023px) { .svc { padding-bottom: 54px; } }
@@ -492,7 +470,6 @@ html.intro-veil .dock, html.intro-veil .map, html.intro-veil .hero > * { opacity
 
 /* ---------- 25.12.: Kassenlade öffnet sich beim Scrollen und zeigt die Referenzen ---------- */
 /* Kasse bleibt stehen, während die Lade aufgeht; die Anmerkungen stehen auf schmalen Schirmen davor */
-.pr__trk{position:relative}.pr__mark{position:absolute;left:0;bottom:0;width:1px;height:1px}
 @media (min-width:1024px) and (min-aspect-ratio:5/4){html:not(.lade-an) .pr__trk{position:absolute;inset:0}}
 .pr>.till__k{top:72px}
 @media (min-width:1024px){.pr>.till__k{left:80px;top:96px}}
@@ -502,7 +479,7 @@ html.intro-veil .dock, html.intro-veil .map, html.intro-veil .hero > * { opacity
 .lade-an .pr__trk{height:calc(100vh + var(--trk,260vh))}
 .lade-an .pr__mark{top:calc(var(--mark,130vh))}
 .lade-an .pr .till{position:sticky;inset:auto;top:0;height:100vh;height:100svh;min-height:0;--ext:0px}
-@media (min-width:1024px) and (min-aspect-ratio:5/4){.lade-an .pr__n{position:sticky;top:0;height:0}.lade-an .pr__i{opacity:var(--nk,1);visibility:var(--nv,visible)}}
+@media (min-width:1024px) and (min-aspect-ratio:5/4){.lade-an .pr__n{position:sticky;top:0;height:0}}
 /* Dieselben Projekte bleiben als Liste für Vorleseprogramme erhalten */
 .lade-an .wk{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .lade-an .wk + .kt{border-top:0}
@@ -561,6 +538,11 @@ html.intro-veil .dock, html.intro-veil .map, html.intro-veil .hero > * { opacity
 }/* Preise: Halt am Handy, solange der Bon druckt */
 html.bon-halt { overflow: hidden; touch-action: none; }
 
+/* 28.12.: Referenzen mit fertiger Website sind Links, der Pfeil steht wie bei der E-Mail */
+.wk__a { display: block; color: inherit; -webkit-tap-highlight-color: transparent; }
+.wk__a .wk__m { transition: transform .35s var(--ease); } .wk__a:active .wk__m { transform: scale(.985); }
+.wk__a:focus-visible { outline: 2px solid var(--dot); outline-offset: 6px; }
+.wk__z { display: inline-block; width: 1.1em; height: 1.1em; margin-left: .5em; vertical-align: -.16em; fill: none; stroke: currentColor; stroke-width: 2; }
 /* ---------- Handy und Tablet hochkant (27.12., zweite Fassung) ----------
    Ein Rhythmus für alle Kapitel: --raum über und unter jeder Kante. Alles auf der Mittelachse,
    Karten und Menü mit --rand, Text mit --rand + 8px. Nichts klebt fest, der Browser scrollt selbst. */
@@ -613,8 +595,6 @@ html.bon-halt { overflow: hidden; touch-action: none; }
   .hk__p img { display: block; width: 100%; height: auto; margin-top: 1%; } .js .hk:not(.fertig) .hk__p img { visibility: hidden; }
   html .till .hk__a { inset: auto; position: absolute; left: 0; top: 0; width: 680px; height: 84px; transform-origin: 0 0; opacity: 0; } .hk.bereit .hk__a { opacity: 1; }
   html .pr__n { order: 2; display: flex; flex-direction: column; min-height: 0; max-width: 608px; width: 100%; margin: 56px auto 0; padding-block: 0; text-align: center; }
-  html .pr__i { padding: 28px 0; } html .pr__i:first-child { padding-top: 0; border: 0; } html .pr__i:last-child { padding-bottom: 0; }
-  html .pr__d { max-width: 23em; margin-inline: auto; text-wrap: balance; }
 
   /* Referenzen: ganze Breite, untereinander */
   html .wk { background: var(--paper); } html .wk + .kt { border: 0; } html .wk__in { display: flex; flex-direction: column; align-items: center; padding: var(--raum) var(--rand) 0; }
@@ -649,6 +629,60 @@ html.bon-halt { overflow: hidden; touch-action: none; }
   html .dock__list a { padding: 12px 8px; }
 }
 @media (max-width: 1023px) and (prefers-reduced-motion: reduce) { html .hero > * { transform: none !important; } }
+@media (max-width: 1023px) { html .pr { overflow-x: clip; } }   /* 28.12.: die Anzeige der Kasse machte die Seite bei reduzierter Bewegung breiter als das Handy */
+
+/* =====================================================================
+   28.12.: Kontakt mit Vorstellung (kontakt.js). Links Text und Kontaktdaten, rechts das Porträt.
+   ===================================================================== */
+.kt__st { position: relative; overflow: hidden; background: var(--paper); }
+.kt__cv { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
+.kt__b { position: relative; overflow: hidden; border-radius: 4px; background: #2a2b2c; }
+.kt__b img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.kt__ich { color: #3b3933; line-height: 1.42; text-wrap: balance; } .kt__ich p + p { margin-top: .5em; }
+.kt .kt__cap { background: #e8e2d6; }
+.kt__in.is-zu { pointer-events: none; }
+@media (min-width: 1024px) {
+  .js .kt { height: 220vh; } .js .kt__st { position: sticky; top: 0; height: 100vh; min-height: 640px; } .js .kt.is-fertig { height: auto; } .js .kt.is-fertig .kt__st { position: relative; }
+  html .kt .kt__in { box-sizing: border-box; height: 100%; min-height: 640px; padding: 100px 80px 72px; display: grid; grid-template-columns: minmax(0, 1fr) min(34vw, 62vh); grid-template-rows: auto auto auto 1fr; column-gap: 72px; }
+  html .kt .kt__in > * { grid-column: 1; margin: 0; } html .kt .kt__in > .kt__b { grid-column: 2; grid-row: 1 / -1; }
+  html .kt .kt__in > .kt__h { margin-top: 24px; width: max-content; font-size: min(8.2vw, 15vh); line-height: .86; }
+  html .kt .kt__in > .kt__ich { margin-top: 26px; max-width: 36em; font-size: clamp(16px, 1.25vw, 28px); }
+  .kt__u { align-self: end; display: grid; grid-template-columns: minmax(0, 1fr) clamp(160px, 20vh, 236px); column-gap: 40px; align-items: end; }
+  html .kt .kt__mail { grid-column: 1 / -1; min-width: 0; margin: 0 0 24px; padding-bottom: 16px; font-size: min(2.85vw, 64px); } html .kt .kt__tel { grid-column: 1; margin: 0; }
+  html .kt .kt__keyw { grid-column: 2; grid-row: 2; width: 100%; max-width: none; margin: 0; }
+}
+@media (min-width: 1024px) and (max-height: 760px) { html .kt .kt__in { padding-block: 92px 44px; } html .kt .kt__in > .kt__h { margin-top: 18px; font-size: min(8vw, 13vh); } html .kt .kt__in > .kt__ich { margin-top: 16px; font-size: 16px; } html .kt .kt__mail { margin-bottom: 18px; padding-bottom: 14px; } }
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) { .js .kt { height: auto; } .js .kt__st { position: relative; } }
+@media (max-width: 1023px) {
+  html .kt .kt__in { padding: var(--raum) calc(var(--rand) + 8px); text-align: center; }
+  html .kt .kt__b { order: 1; flex: none; width: min(66vw, 330px); aspect-ratio: 4 / 5; margin-top: 32px; } html .kt .kt__h { order: 2; margin-top: 40px; font-size: clamp(52px, 16.4vw, 120px); }
+  .kt__ich { order: 3; margin-top: 28px; max-width: 30em; font-size: 17px; }
+  .kt__u { order: 4; display: flex; flex-direction: column; align-items: center; width: 100%; margin-top: 44px; } html .kt .kt__mail { margin-top: 0; }
+}
+
+/* =====================================================================
+   28.12.: Preise als vier Pakete. Je zwei links und rechts der Kasse, Linien führen zur Zeile auf dem Bon.
+   ===================================================================== */
+.pk__u { list-style: none; margin: 0; padding: 0; } .pk__z { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.pk h3 { margin: 0; font: 500 clamp(21px, 1.7vw, 32px)/1.15 var(--f); letter-spacing: -.025em; } .pk__p { margin: 0; font: 600 clamp(17px, 1.3vw, 24px)/1 var(--mono); letter-spacing: -.02em; color: #0b6a30; white-space: nowrap; }
+.pk__d { margin: 8px 0 0; font-size: clamp(15.75px, 1.2vw, 22px); line-height: 1.38; color: #5d5a54; text-wrap: pretty; } .pk__d a { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--dot); text-decoration-thickness: 2px; text-underline-offset: 4px; white-space: nowrap; }
+.pk__f p { margin: 0; font: 400 clamp(12.5px, .9vw, 16px)/1.5 var(--mono); color: #6b675f; text-wrap: balance; } .pk__l { display: none; }
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .pr__n { --h: max(1vh, 6.4px); --rd: 80px; --w: min(clamp(300px, 20vw, 440px), 50vw - var(--rd) - 20px - 21 * var(--h)); }
+  .lade-an .pr__n { opacity: var(--nk, 1); visibility: var(--nv, visible); }
+  .pk { position: absolute; top: calc(var(--y) * var(--h)); width: var(--w); padding-top: 16px; } .pk--l { left: var(--rd); } .pk--r { right: var(--rd); }
+  .pk__f p { position: absolute; top: calc(100 * var(--h) - 48px); transform: translateY(-100%); width: min(var(--w), 50vw - 40px - var(--rd) - 36 * var(--h)); min-width: 176px; left: var(--rd); } .pk__f p + p { left: auto; right: var(--rd); }
+  .pk__l { display: block; position: absolute; left: 0; top: 0; width: 100%; height: calc(100 * var(--h)); pointer-events: none; overflow: visible; }
+  .pk__l path { fill: none; stroke: #8f8a7e; stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1); } .pk__l circle { fill: var(--dot); opacity: 0; transition: opacity .3s .5s; } .pk__l .da path { stroke-dashoffset: 0; } .pk__l .da circle { opacity: 1; }
+  .pk { transition: opacity .6s, transform .7s cubic-bezier(.2,.8,.2,1); } .druckt .pk:not(.da) { opacity: 0; transform: translateY(8px); }
+}
+@media (min-width: 1024px) and (max-width: 1150px) and (min-aspect-ratio: 5/4) { .pr__n { --rd: 40px; } .pr > .till__k { left: 40px; } }
+@media (min-width: 1024px) and (max-aspect-ratio: 5/4) { .pr__n { display: block; padding-top: 152px; } .pk__u { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 64px; } .pk__f { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 32px; } }
+@media (max-width: 1023px) {
+  html .pr__n { padding-inline: calc(var(--rand) + 8px); text-align: left; } .pk { padding: 24px 0; border-top: 1px dashed #bdb8ac; } .pk:first-child { padding-top: 0; border: 0; } .pk h3 { font-size: 22px; } .pk__p { font-size: 18px; } .pk__d { font-size: 16.5px; }
+  .pk__f { display: grid; gap: 8px; padding-top: 24px; border-top: 1px dashed #bdb8ac; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .pk, .pk__l path, .pk__l circle { transition: none !important; } }
 
 /* ---------- Für die Geeks: eine 3D-Welt, sechs Stationen ---------- */
 .gk-open { margin-top: 10px; align-self: flex-start; background: var(--paper); color: var(--ink); font-weight: 500; border: 0; cursor: pointer; padding: 0 26px 0 20px; }

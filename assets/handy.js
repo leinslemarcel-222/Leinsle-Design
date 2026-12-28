@@ -78,7 +78,7 @@
   })();
 
   /* ---------- Sanftes Erscheinen: nur Deckkraft und Lage, beides macht die Grafikkarte ---------- */
-  if (!reduce) $$('.svc__auf > *, .lt__i > h3, .lt__i > p, .lt__g > p, .lt__g > .btn, .ap__t > *, .pr__i, .kt__mail, .kt__tel, .kt__keyw').forEach(function (e) {
+  if (!reduce) $$('.svc__auf > *, .lt__i > h3, .lt__i > p, .lt__g > p, .lt__g > .btn, .ap__t > *, .pk, .pk__f').forEach(function (e) {
     if (e.getBoundingClientRect().top < innerHeight) return;
     e.classList.add('auf'); einmal(e, function () { e.classList.add('da'); }, '0px 0px -9% 0px');
   });
@@ -146,14 +146,15 @@
 
   /* ---------- Preise: Die Kasse druckt einmal, während man vorbeischaut. Das Scrollen bleibt frei ---------- */
   schrift.then(function () {
-    var k = $('.hk'), bon = $('.hk__p img'), cv = $('.hk__a'), zeig = anzeige(cv, 15), T1 = 0.3, DAUER = 2.5;
+    var k = $('.hk'), bon = $('.hk__p img'), cv = $('.hk__a'), zeig = anzeige(cv, 15), T1 = 0.3, ZUG = 0.42, TAKT = 0.66, STOPP = [13.3, 21, 28.8, 35.9, 45.8], PREISE = ['200 €', '349 €', '499 €', 'AUF ANFRAGE'], DAUER = 5 * TAKT - 0.24;
+    function preis(t) { if (t < 0) return ''; var i = Math.min(3, Math.floor(t / TAKT)); return t - i * TAKT > ZUG * 0.8 ? PREISE[i] : i ? PREISE[i - 1] : ''; }
     passen(cv, k, 680, 84, M.kasse.anzeige.map(function (e) { return [e[0], (714 + e[1] * 598) / 1312]; })); zeig(reduce ? 'AB 200 €' : ''); k.classList.add('bereit');
     if (reduce || !bon.animate) { k.classList.add('fertig'); return; }
     einmal(k, function () {
       (bon.decode ? bon.decode().catch(function () {}) : Promise.resolve()).then(function () {
-        var n = 26, kf = []; for (var i = 0; i <= n; i++) kf.push({ transform: 'translate3d(0,' + (100 - 100 * i / n) + '%,0)', easing: 'cubic-bezier(.35,0,.3,1)' });
+        var kf = [{ transform: 'translate3d(0,100%,0)', offset: 0 }]; STOPP.forEach(function (s, i) { var a = i ? STOPP[i - 1] : 0; for (var n = 1; n <= 7; n++) kf.push({ transform: 'translate3d(0,' + (100 - 100 * (a + (s - a) * n / 7) / 45.8).toFixed(3) + '%,0)', offset: Math.min(1, (i * TAKT + ZUG * n / 7) / DAUER), easing: n === 7 ? 'linear' : 'cubic-bezier(.35,0,.3,1)' }); if (i < 4) kf.push({ transform: kf[kf.length - 1].transform, offset: (i + 1) * TAKT / DAUER, easing: 'cubic-bezier(.35,0,.3,1)' }); });
         bon.animate(kf, { duration: DAUER * 1000, delay: T1 * 1000, fill: 'backwards' }); k.classList.add('fertig');
-        laufe(k, function (t) { if (t > T1 + DAUER) { zeig('AB 200 €'); return false; } zeig(wuerfel(15, t)); });
+        laufe(k, function (t) { if (t > T1 + DAUER) { zeig('AB 200 €'); return false; } zeig(preis(t - T1)); });
       });
     }, '0px', 0.6);
   });
@@ -172,23 +173,8 @@
     });
   })();
 
-  /* ---------- Kontakt: „Schreiben Sie mir.“ aus grünen Nullen und Einsen ---------- */
-  schrift.then(function () {
-    var h = $('.kt__h'), cv = document.createElement('canvas'), x = cv.getContext('2d'), z = [], W = 0, H = 0, fs = 8, an = reduce ? 1 : 0; cv.setAttribute('aria-hidden', 'true'); h.appendChild(cv);
-    function bauen() {
-      var r = h.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = Math.ceil(r.width); H = Math.ceil(r.height); cv.width = W * d; cv.height = H * d; cv.style.width = W + 'px'; cv.style.height = H + 'px';
-      var cs = getComputedStyle(h), g = parseFloat(cs.fontSize), m = neu(W, H), q = m.getContext('2d', { willReadFrequently: true }); q.font = cs.fontWeight + ' ' + g + 'px ' + cs.fontFamily;
-      $$('.kt__l', h).forEach(function (l) { var b = l.getBoundingClientRect(), t = q.measureText(l.textContent), a = t.fontBoundingBoxAscent || g * 0.93, u = t.fontBoundingBoxDescent || g * 0.22; q.fillText(l.textContent, b.left - r.left, b.top - r.top + (b.height - (a + u)) / 2 + a); });
-      var px = q.getImageData(0, 0, W, H).data; fs = Math.max(4.6, g * 0.041); var cw = fs * 0.643, ch = fs * 0.905, n = 0; z = [];
-      for (var y = 0; y < H; y += ch) for (var a = 0; a < W; a += cw) { var sx = Math.round(a + cw * 0.46), sy = Math.round(y + ch * 0.53); if (sx >= W || sy >= H || px[(sy * W + sx) * 4 + 3] <= 120) continue; n++; z.push([a, y, hash(n) < 0.5 ? '0' : '1', hash(n * 1.7) < 0.08 ? '#16a34a' : hash(n * 2.9) < 0.35 ? '#0f6b33' : '#0b5a2a', a / W * 0.6 + hash(n * 4.1) * 0.4]); }
-      x.setTransform(d, 0, 0, d, 0, 0); x.font = '600 ' + fs + 'px "Geist Mono", ui-monospace, monospace'; x.textBaseline = 'top'; h.classList.add('is-drawn'); malen(-1);
-    }
-    /* nur die neuen Zeichen dazuschreiben, nichts doppelt zeichnen */
-    function malen(ab) { if (ab < 0) x.clearRect(0, 0, W, H); for (var i = 0; i < z.length; i++) if (z[i][4] <= an && z[i][4] > ab) { x.fillStyle = z[i][3]; x.fillText(z[i][2], z[i][0], z[i][1]); } }
-    bauen(); if (!reduce) einmal(h, function () { laufe(h, function (t, d) { var ab = an; an = Math.min(1, an + d / 1.2); malen(ab || -1); return an < 1; }); }, '0px 0px -12% 0px', 0.3);
-    var b = innerWidth, rt = 0; addEventListener('resize', function () { if (innerWidth === b) return; b = innerWidth; clearTimeout(rt); rt = setTimeout(bauen, 200); });
-    var key = $('.kt__key'); key.addEventListener('keydown', function (e) { if (e.key === 'Enter') { key.classList.add('is-down'); setTimeout(function () { key.classList.remove('is-down'); }, 140); } });
-  });
+  /* ---------- Kontakt: Enter-Taste auch mit der Tastatur, den Rest macht kontakt.js ---------- */
+  (function () { var key = $('.kt__key'); key.addEventListener('keydown', function (e) { if (e.key === 'Enter') { key.classList.add('is-down'); setTimeout(function () { key.classList.remove('is-down'); }, 140); } }); })();
 
   /* ---------- Für die Geeks: erst hier kommt die 3D-Bibliothek dazu ---------- */
   (function () {

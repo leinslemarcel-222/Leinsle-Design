@@ -11,7 +11,29 @@
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
   function hash(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 
+  /* 28.12.: Der Bon druckt vier Pakete nacheinander, die Anzeige nennt dabei den Preis. Danach verbinden Linien Text und Zeile */
+  var STOPP = [13.3, 21, 28.8, 35.9, 45.8], PREISE = ['200 €', '349 €', '499 €', 'AUF ANFRAGE'], ZUG = 0.42, PAUSE = 0.24, TAKT = ZUG + PAUSE, DAUER = STOPP.length * TAKT - PAUSE;
+  function weg(t) { if (t <= 0) return 0; var i = Math.min(STOPP.length - 1, Math.floor(t / TAKT)), a = i ? STOPP[i - 1] : 0, q = clamp((t - i * TAKT) / ZUG, 0, 1) * 7, n = Math.floor(q), f = clamp((q - n) / 0.88, 0, 1); return a + (STOPP[i] - a) * Math.min(1, (n + f * f * (3 - 2 * f)) / 7); }
+  function preis(t) { if (t < 0) return ''; var i = Math.min(3, Math.floor(t / TAKT)); return t - i * TAKT > ZUG * 0.8 ? PREISE[i] : i ? PREISE[i - 1] : ''; }
+  var texte = sec ? [].slice.call(sec.querySelectorAll('.pk')) : [], svg = sec && sec.querySelector('.pk__l'), gezogen = false;
+  var ZIEL = [[22, -20.3], [30.6, 11.9], [39.2, -19.6], [47, 11.3]];      /* Zeilen und Kanten des Bons, in Hundertsteln der Fensterhöhe, ab der Mitte */
+  function linien() {
+    if (!svg || !svg.clientWidth || getComputedStyle(svg).display === 'none') return; var W = svg.clientWidth, h = Math.max(window.innerHeight / 100, 6.4);
+    svg.innerHTML = texte.map(function (e, i) { var l = i % 2 === 0, a = e.offsetLeft, b = a + e.offsetWidth, y = Math.round(e.offsetTop) + 0.5, x = W / 2 + ZIEL[i][1] * h, z = ZIEL[i][0] * h; return '<g' + (gezogen ? ' class="da"' : '') + '><path pathLength="1" d="M' + (l ? a : b) + ' ' + y + 'H' + (l ? b : a) + 'L' + x.toFixed(1) + ' ' + z.toFixed(1) + '"/><circle cx="' + x.toFixed(1) + '" cy="' + z.toFixed(1) + '" r="3.5"/></g>'; }).join('');
+  }
+  function zeige(t) {
+    texte.forEach(function (e, i) { if (t > i * TAKT + ZUG) e.classList.add('da'); });
+    if (t > DAUER && !gezogen && svg) { gezogen = true; [].forEach.call(svg.children, function (g, i) { setTimeout(function () { g.classList.add('da'); }, i * 110); }); }
+  }
+  function malen(g, W, mono, dash) {
+    var M = 100, R = W - M; function re(s, y) { g.textAlign = 'right'; g.fillText(s, R, y); g.textAlign = 'left'; } function gross(s, px, y) { if ('letterSpacing' in g) g.letterSpacing = (-px * 0.05) + 'px'; mono(px, 600); g.fillText(s, M - px * 0.04, y); if ('letterSpacing' in g) g.letterSpacing = '0px'; }
+    mono(66, 600); g.fillText('LEINSLE DESIGN', M, 175); dash(250);
+    [['ONEPAGER', '1 SEITE', '200 €'], ['WEBSITE', 'BIS 5 SEITEN', '349 €'], ['WEBSITE GROSS', 'BIS 10 SEITEN', '499 €']].forEach(function (z, i) { var y = 250 + i * 370; mono(72, 500); g.fillText(z[0], M, y + 108); mono(58, 500); re(z[1], y + 108); gross(z[2], 196, y + 290); dash(y + 370); });
+    mono(72, 500); g.fillText('NACH MASS', M, 1462); mono(58, 500); re('SHOP, APP', 1462); gross('AUF ANFRAGE', 156, 1632); dash(1716);
+    mono(58, 600); g.fillText('IMMER DABEI', M, 1808); mono(58, 500); ['DESIGN UND PROGRAMMIERUNG', 'HANDY-ANSICHT', 'VERÖFFENTLICHUNG', '2 KORREKTURRUNDEN'].forEach(function (s, i) { g.fillText(s, M, 1884 + i * 72); });
+  }
 function build() {
+  if (sec && !reduce) sec.classList.add('druckt'); linien(); if (reduce) zeige(99);
   var THREE = window.THREE;
   var renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
   renderer.outputEncoding = THREE.sRGBEncoding;
@@ -150,19 +172,13 @@ function build() {
   var PW = 28, PL = 48, OUT = 45.8, PX = 48;
   var pc = document.createElement('canvas'); pc.width = PW * PX; pc.height = PL * PX;
   (function () {
-    var g = pc.getContext('2d'), M = 100, R = pc.width - M, w = R - M; g.fillStyle = '#fffefa'; g.fillRect(0, 0, pc.width, pc.height);
+    var g = pc.getContext('2d'), M = 100, R = pc.width - M; g.fillStyle = '#fffefa'; g.fillRect(0, 0, pc.width, pc.height);
     g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.moveTo(0, 0);          /* gezackte Abrisskante oben */
     for (var k = 0, n = 48, s = pc.width / n; k < n; k++) { g.lineTo((k + 0.5) * s, 20); g.lineTo((k + 1) * s, 0); } g.fill();
     g.globalCompositeOperation = 'source-over'; g.fillStyle = '#1d1c1a'; g.textBaseline = 'alphabetic';
     function mono(px, wt) { g.font = wt + ' ' + px + 'px "Geist Mono", monospace'; }
-    function fit(t, y) { mono(200, 600); if ('letterSpacing' in g) g.letterSpacing = '-10px'; var f = 200 * w / g.measureText(t).width; if ('letterSpacing' in g) g.letterSpacing = (-f * 0.05) + 'px'; mono(f, 600); g.fillText(t, M - f * 0.04, y); if ('letterSpacing' in g) g.letterSpacing = '0px'; }
     function dash(y) { g.strokeStyle = '#55524c'; g.lineWidth = 6; g.setLineDash([16, 14]); g.beginPath(); g.moveTo(M, y); g.lineTo(R, y); g.stroke(); }
-    mono(66, 600); g.fillText('LEINSLE DESIGN', M, 175); dash(250);
-    mono(78, 500); g.fillText('LEISTUNGEN', M, 380); mono(62, 500); g.textAlign = 'right'; g.fillText('INKL. MWST.', R, 380); g.textAlign = 'left'; fit('AB 200 €', 605); dash(715);
-    mono(72, 500);
-    ['NEUE WEBSITE', 'NEUGESTALTUNG', 'ÜBERARBEITUNG', 'PLANUNG', 'DESIGN', 'PROGRAMMIERUNG', 'HANDY-ANSICHT', 'SEO', 'VERÖFFENTLICHUNG', 'BETREUUNG'].forEach(function (s, i) { g.fillText(s, M, 812 + i * 80); });
-    dash(1584); g.fillText('APPS', M, 1674); g.textAlign = 'right'; g.fillText('AUF ANFRAGE', R, 1674); g.textAlign = 'left'; dash(1716);
-    mono(78, 500); g.fillText('ENDPREIS', M, 1826); fit('AUF ANFRAGE', 2015); dash(2115);
+    malen(g, pc.width, mono, dash);
   })();
   var pt = new THREE.CanvasTexture(pc); pt.encoding = THREE.sRGBEncoding; pt.anisotropy = renderer.capabilities.getMaxAnisotropy();
   var pg = new THREE.PlaneGeometry(PW, PL, 1, 72), pp = pg.attributes.position;
@@ -247,15 +263,17 @@ function build() {
     }
     var paperM = new THREE.MeshStandardMaterial({ color: 0xd9d3c4, roughness: 0.8 }), shade = new THREE.ShadowMaterial({ opacity: 0.34 });
     Array.prototype.slice.call(document.querySelectorAll('.wk__c')).slice(0, 6).forEach(function (li, i) {
-      var img = li.querySelector('img'), b = li.querySelector('b').textContent, sm = li.querySelector('figcaption span').textContent;
+      var img = li.querySelector('img'), b = li.querySelector('b').textContent, sm = li.querySelector('figcaption span').textContent, link = li.querySelector('a');
       var col = i % 2 ? 1 : -1, row = Math.floor(i / 2), x = col * CX, z = Z0 + CD * (row + 0.5) - 0.8;
       var mat = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: { a: { value: null }, b: { value: null }, m: { value: 0 }, g: { value: 0 } } });
       dr.add(mesh(new THREE.BoxGeometry(19.1, 0.2, 10.74), paperM, x, 4.95, z));
       var pic = new THREE.Mesh(new THREE.PlaneGeometry(19.1, 10.74), mat); pic.rotation.x = -Math.PI / 2; pic.position.set(x, 5.07, z); pic.visible = false; dr.add(pic);
       var sh = new THREE.Mesh(new THREE.PlaneGeometry(19.1, 10.74), shade); sh.rotation.x = -Math.PI / 2; sh.position.set(x, 5.1, z); sh.receiveShadow = true; dr.add(sh);
-      var cp = decal(19.1, 1.3, 72, function (g) { g.fillStyle = '#1b1812'; g.font = '500 .5px "Geist Mono", monospace'; g.fillText(b, 0, 0.45); g.fillStyle = '#3a3427'; g.font = '400 .42px "Geist Mono", monospace'; g.textAlign = 'right'; g.fillText(sm, 19.1, 0.45); });
+      var cp = decal(19.1, 1.3, 72, function (g) { g.fillStyle = '#1b1812'; g.font = '500 .5px "Geist Mono", monospace'; g.fillText(b, 0, 0.45); if (link) { var px = g.measureText(b).width + 0.42; g.strokeStyle = '#1b1812'; g.lineWidth = 0.055; g.beginPath(); g.moveTo(px, 0.6); g.lineTo(px + 0.32, 0.28); g.moveTo(px + 0.05, 0.28); g.lineTo(px + 0.32, 0.28); g.lineTo(px + 0.32, 0.55); g.stroke(); } g.fillStyle = '#3a3427'; g.font = '400 .42px "Geist Mono", monospace'; g.textAlign = 'right'; g.fillText(sm, 19.1, 0.45); });
       cp.rotation.x = -Math.PI / 2; cp.position.set(x, 4.84, z + 6.1); dr.add(cp);
-      cards.push({ img: img, mat: mat, pic: pic, on: 0, g: 0, ready: false, i: i }); hot.push(pic);
+      cards.push({ img: img, mat: mat, pic: pic, on: 0, g: 0, ready: false, i: i, link: link }); hot.push(pic);
+      /* Mit der Tastatur: Lade so weit aufscrollen, dass die Ansicht zu sehen ist, und sie aufdecken */
+      if (link) { link.addEventListener('focus', function () { if (!link.matches(':focus-visible')) return; fokus = i; requestAnimationFrame(function () { window.scrollTo(0, trk.getBoundingClientRect().top + window.pageYOffset + H * (OPEN + pan * row / 2)); wake(); }); }); link.addEventListener('blur', function () { fokus = -1; wake(); }); }
     });
     function load() {                                       /* Bilder nacheinander aufbereiten, damit nichts ruckelt */
       var c = cards.filter(function (q) { return !q.ready && !q.wait; })[0]; if (!c) return;
@@ -272,7 +290,12 @@ function build() {
     function sm5(x) { x = clamp(x, 0, 1); return x * x * x * (x * (x * 6 - 15) + 10); }
     function mix(a, b, t) { return a + (b - a) * t; }
     var A = { y: 35, d: 190, e: Math.atan(0.17) }, B = {}, H = 1, pan = 0, slim = false, s = 0, goal = 0, kk = 0, first = true;
-    var ray = new THREE.Raycaster(), pt2 = new THREE.Vector2(9, 9), mouse = false, OPEN = 1.25, word = 'AB 200 €';
+    var ray = new THREE.Raycaster(), pt2 = new THREE.Vector2(9, 9), mouse = false, OPEN = 1.25, fokus = -1, word = 'AB 200 €';
+    /* 28.12.: Klick auf eine Ansicht öffnet die Website dahinter */
+    cv.addEventListener('click', function (e) {
+      if (kk < 0.9) return; var r = cv.getBoundingClientRect(); pt2.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2);
+      ray.setFromCamera(pt2, cam); till.updateMatrixWorld(); var hit = ray.intersectObjects(hot)[0], c = hit && cards[hot.indexOf(hit.object)]; if (c && c.link) c.link.click();
+    });
     window.addEventListener('pointermove', function (e) { mouse = e.pointerType === 'mouse'; var r = cv.getBoundingClientRect(); pt2.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); if (e.target !== cv) pt2.set(9, 9); if (kk > 0.8) wake(); }, { passive: true });
     function read() { goal = -trk.getBoundingClientRect().top / H; if (goal > -1) loadAll(); if (notes) { var nk = 1 - sm(goal / 0.22); notes.style.setProperty('--nk', nk); notes.style.setProperty('--nv', nk > 0.01 ? 'visible' : 'hidden'); } wake(); }
     window.addEventListener('scroll', read, { passive: true });
@@ -299,6 +322,8 @@ function build() {
         var act = -1, busy = s !== goal, wide = window.innerWidth >= 1024;
         if (k > 0.96 && !wide) { var n = Math.min(5, Math.floor((s - OPEN + 0.06) / (pan + 0.06) * 6)); if (n >= 0) act = slim ? [0, 2, 4, 1, 3, 5][n] : n; }
         if (k > 0.8 && mouse) { ray.setFromCamera(pt2, cam); till.updateMatrixWorld(); var hit = ray.intersectObjects(hot)[0]; if (hit) act = hot.indexOf(hit.object); }
+        var hand = act >= 0 && mouse && cards[act].link ? 'pointer' : ''; if (cv.style.cursor !== hand) cv.style.cursor = hand;
+        if (act < 0 && fokus >= 0) act = fokus;
         cards.forEach(function (c) {
           if (!c.ready) return;
           var u = c.mat.uniforms, to = c.i === act ? 1 : 0;
@@ -326,23 +351,19 @@ function build() {
   }
 
   /* ---------- Ablauf: Summe drücken, dann druckt die Kasse Zeile für Zeile ---------- */
-  var T1 = 0.4, STEP = 0.095, N = 26, t0 = 0, done = false, go = reduce, visible = false, raf = 0, last = -1, prev = 0;
-  function feed(t) {                                        /* ruckweiser Vorschub wie bei einem Nadeldrucker */
-    var q = clamp((t - T1) / STEP, 0, N), i = Math.floor(q), f = clamp((q - i) / 0.88, 0, 1);
-    return OUT * Math.min(1, (i + f * f * (3 - 2 * f)) / N);
-  }
+  var T1 = 0.4, t0 = 0, done = false, go = reduce, visible = false, raf = 0, last = -1, prev = 0;
   function frame(now) {
     raf = 0; if (go && !t0) t0 = now;
     var t = reduce ? 99 : go ? (now - t0) / 1000 : 0, d = Math.min(0.05, (now - (prev || now)) / 1000); prev = now;
-    var end = T1 + STEP * N, press = clamp(1 - Math.abs(t - 0.24) / 0.14, 0, 1);
+    var end = T1 + DAUER, press = clamp(1 - Math.abs(t - 0.24) / 0.14, 0, 1);
     sumKey.position.y = -0.8 * press;
     if (!done) {
       var after = t - end; if (after > 0) bon.fertig = true;
-      setPaper(feed(t), after > 0 ? 0.05 * Math.exp(-after * 3) * Math.sin(after * 11) : 0.006 * Math.sin(t * 24));
+      setPaper(weg(t - T1), after > 0 ? 0.05 * Math.exp(-after * 3) * Math.sin(after * 11) : 0.006 * Math.sin(t * 24));
       var tick = Math.floor(t * 14);
       if (tick !== last) {
         last = tick;
-        if (t < 0.24) show(''); else if (t < end) { var s = ''; for (var i = 0; i < 15; i++) s += hash(i * 3.3 + tick) > 0.5 ? '1' : '0'; show(s); } else show('AB 200 €');
+        zeige(t - T1); show(t < end ? preis(t - T1) : 'AB 200 €');
       }
       if (after > 2) { setPaper(OUT, 0); show('AB 200 €'); done = true; }
     }
@@ -356,14 +377,14 @@ function build() {
   document.addEventListener('visibilitychange', wake);
   window.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' || reduce || !visible) return; mx = e.clientX / window.innerWidth * 2 - 1; if (!raf) prev = 0; wake(); }, { passive: true });
   var sw = 0, sh = 0;
-  window.addEventListener('resize', function () { if (fig.clientWidth === sw && fig.clientHeight === sh) return; sw = fig.clientWidth; sh = fig.clientHeight; size(); wake(); });
+  window.addEventListener('resize', function () { if (fig.clientWidth === sw && fig.clientHeight === sh) return; sw = fig.clientWidth; sh = fig.clientHeight; size(); linien(); wake(); });
   cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); fig.classList.add('till--off'); document.documentElement.classList.remove('lade-an'); });
   /* Druck startet einmal, sobald die Kasse gut im Bild steht */
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (en) { var e = en[en.length - 1]; visible = e.isIntersecting; if (e.intersectionRatio > 0.55) go = true; if (visible) { prev = 0; wake(); } }, { threshold: [0, 0.56] }).observe(fig);
   } else { go = visible = true; }
   var bon = window.LeinsleBon = { da: true, fertig: reduce };   /* site.js hält das Scrollen an, bis der Bon draußen ist */
-  cv.addEventListener('webglcontextlost', function () { bon.fertig = true; });
+  cv.addEventListener('webglcontextlost', function () { bon.fertig = true; if (sec) sec.classList.remove('druckt'); });
   size(); show(''); setPaper(0, 0); wake();
 }
   function start() { try {
@@ -371,7 +392,7 @@ function build() {
       var src = document.getElementById('three-src');
       if (src) { var s = document.createElement('script'); s.textContent = src.textContent; document.head.appendChild(s); src.remove(); }
     }
-    build(); } catch (e) { fig.classList.add('till--off'); document.documentElement.classList.remove('lade-an'); if (window.console) console.error(e); } }
+    build(); } catch (e) { if (sec) sec.classList.remove('druckt'); fig.classList.add('till--off'); document.documentElement.classList.remove('lade-an'); if (window.console) console.error(e); } }
   /* Schriften vorab laden, sonst druckt der Bon in der Ersatzschrift */
   function init() { if (document.fonts && document.fonts.load) Promise.all(['500 20px "Geist Mono"', '600 20px "Geist Mono"', '600 20px "Geist"'].map(function (f) { return document.fonts.load(f); })).then(start, start); else start(); }
   /* erst bauen, wenn man in die Nähe kommt */

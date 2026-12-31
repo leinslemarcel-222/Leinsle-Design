@@ -255,7 +255,7 @@ html.intro-run #intro { display: block; position: fixed; inset: 0; z-index: 2147
 #intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 #intro-gl { pointer-events: none; z-index: 2; }
 html.intro-run #intro.is-broken { background: transparent; }
-.intro__skip { position: absolute; z-index: 3; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); height: 44px; padding: 0 18px; border-radius: 6px; background: var(--paper); color: var(--ink); font: 400 14px/1 var(--mono); text-transform: uppercase; transition: opacity .3s; }
+.intro__skip { position: absolute; z-index: 3; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); height: 44px; padding: 0 18px; border-radius: 0; background: #d9d2c3; color: var(--ink); font: 400 14px/1 var(--mono); text-transform: uppercase; box-shadow: inset 2px 2px #fbf8f1, inset -2px -2px #9c9482, 0 0 0 2px var(--ink); transition: opacity .3s; } .intro__skip:active { box-shadow: inset 2px 2px #9c9482, inset -2px -2px #fbf8f1, 0 0 0 2px var(--ink); }
 #intro.is-broken .intro__skip { opacity: 0; pointer-events: none; }
 html.intro-veil .dock, html.intro-veil .map, html.intro-veil .hero > * { opacity: 0; }
 

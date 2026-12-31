@@ -44,83 +44,116 @@
 </head>
 <body>
 <div id="intro" aria-label="Intro: Die alte Website wird durch die neue ersetzt"><canvas id="intro-retro" aria-hidden="true"></canvas><canvas id="intro-gl" aria-hidden="true"></canvas><p class="sr">Leinsle Design als veraltete Firmenseite. Gleich wird sie durch die neue Website ersetzt.</p><button type="button" class="intro__skip">Überspringen</button></div>
-<script>/* ===== Intro, Teil 1: die alte Website, bildschirmfüllend (26.12., Variante C) =====
+<script>/* ===== Intro, Teil 1: die uralte Website, bildschirmfüllend (31.12.) =====
+   Grobe Pixel, Fensterrahmen und erhabene Knöpfe wie in den Neunzigern, aber in den Farben der neuen Seite:
+   Papier, Gehäuse-Beige, Tinte, Monitor-Grün und der orange Punkt.
    Komplett auf ein Canvas gezeichnet, damit sie beim Aufprall als Textur auf die Scherben übergeht. */
 (function () {
   var root = document.documentElement, cv = document.getElementById('intro-retro');
   if (!cv || !root.classList.contains('intro-run')) return;
-  var box = cv.parentElement, ctx = cv.getContext('2d');
-  var W = 0, H = 0, dpr = 1, s = 1, w = 0, h = 0, N = false, raf = 0, t0 = performance.now(), running = false, lastT = 0;
-  var SANS = 'Verdana, "DejaVu Sans", Tahoma, sans-serif', ARIAL = 'Arial, Helvetica, sans-serif';
+  var box = cv.parentElement, out = cv.getContext('2d'), klein = document.createElement('canvas'), ctx = klein.getContext('2d'), tmp = document.createElement('canvas'), tx = tmp.getContext('2d', { willReadFrequently: true });
+  var W = 0, H = 0, dpr = 1, P = 2, w = 0, h = 0, N = false, raf = 0, t0 = performance.now(), running = false, lastT = 0, bild = -1, feld = null, stern = null, uhr = null, still = null, ziffern = null;
+  var SANS = 'Verdana, "DejaVu Sans", Tahoma, sans-serif', MONO = '"Courier New", "Liberation Mono", monospace';
+  var PAPIER = '#f1eee7', BEIGE = '#d9d2c3', HELL = '#fbf8f1', DUNKEL = '#9c9482', TINTE = '#232323', NACHT = '#020c06', GRUEN = '#3dff7a', PUNKT = '#ff6a1a';
 
   function layout() {
-    W = box.clientWidth || innerWidth; H = box.clientHeight || innerHeight;
-    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = box.clientWidth || innerWidth; H = box.clientHeight || innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    /* Seiteneinheiten: Inhalt wächst mit dem Fenster und füllt es immer ganz */
-    s = W / (W < 640 ? 480 : W < 1000 ? 860 : 1100);
-    if (H / s < 640) s = H / 640;
-    w = W / s; h = H / s; N = w < 700;
+    /* Ein Seitenpixel ist immer ein ganzes Vielfaches der Bildschirmpixel, so bleiben die Kanten hart */
+    var ziel = W < 640 ? 350 : W < 1000 ? 520 : 720; P = Math.max(1, Math.round(cv.width / ziel)); if (cv.height / P < 352) P = Math.max(1, Math.floor(cv.height / 352));
+    w = klein.width = Math.ceil(cv.width / P); h = klein.height = Math.ceil(cv.height / P); N = w < 460; still = null; bild = -1;
   }
-  function rect(x, y, a, b, c) { ctx.fillStyle = c; ctx.fillRect(x, y, a, b); }
+  function rect(x, y, a, b, c) { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), Math.round(a), Math.round(b)); }
+  /* Schrift ohne Kantenglättung: jeder Bildpunkt ist an oder aus */
   function text(str, x, y, font, color, align) {
-    ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic';
-    ctx.fillText(str, x, y); return ctx.measureText(str).width;
+    tx.font = font; var m = Math.ceil(tx.measureText(str).width), a = m + 6, b = 48; tmp.width = a; tmp.height = b; tx.font = font; tx.fillStyle = color; tx.textBaseline = 'alphabetic'; tx.fillText(str, 2, 34);
+    var d = tx.getImageData(0, 0, a, b), q = d.data, g = /^bold (9|11)/.test(font) ? 150 : 112; for (var i = 3; i < q.length; i += 4) q[i] = q[i] > g ? 255 : 0; tx.putImageData(d, 0, 0);
+    x = Math.round(align === 'center' ? x - m / 2 : align === 'right' ? x - m : x); ctx.drawImage(tmp, x - 2, Math.round(y) - 34); return m;
   }
-  function link(str, x, y, font, color, align) {
-    var m = text(str, x, y, font, color, align), l = align === 'center' ? x - m / 2 : align === 'right' ? x - m : x;
-    rect(l, y + 2.5, m, 1, color); return m;
+  function link(str, x, y, font) { var m = text(str, x, y, font, TINTE); rect(x, y + 2, m, 1, TINTE); return m; }
+  function wrap(str, x, y, max, lh, font) {
+    var line = ''; str.split(' ').forEach(function (q) { tx.font = font; var t = line ? line + ' ' + q : q; if (line && tx.measureText(t).width > max) { text(line, x, y, font, TINTE); y += lh; line = q; } else line = t; }); text(line, x, y, font, TINTE); return y + lh;
   }
-  function wrap(str, x, y, max, lh, font, color) {
-    ctx.font = font; ctx.fillStyle = color; ctx.textAlign = 'left';
-    var ws = str.split(' '), line = '';
-    ws.forEach(function (q) { var t = line ? line + ' ' + q : q; if (line && ctx.measureText(t).width > max) { ctx.fillText(line, x, y); y += lh; line = q; } else line = t; });
-    ctx.fillText(line, x, y); return y + lh;
+  /* Erhaben (1) oder eingedrückt (0), zwei Pixel Lichtkante */
+  function kante(x, y, a, b, hoch, c) {
+    x = Math.round(x); y = Math.round(y); a = Math.round(a); b = Math.round(b); if (c) rect(x, y, a, b, c); var o = hoch ? HELL : DUNKEL, u = hoch ? DUNKEL : HELL;
+    rect(x, y, a, 1, hoch ? HELL : TINTE); rect(x, y, 1, b, hoch ? HELL : TINTE); rect(x + 1, y + 1, a - 2, 1, o); rect(x + 1, y + 1, 1, b - 2, o);
+    rect(x + 1, y + b - 2, a - 2, 1, u); rect(x + a - 2, y + 1, 1, b - 2, u); rect(x, y + b - 1, a, 1, hoch ? TINTE : HELL); rect(x + a - 1, y, 1, b, hoch ? TINTE : HELL);
   }
-  /* ---------- Nüchterne Firmenseite mit Kopfbalken und Menü links ---------- */
-  function globe(cx, cy, r, col) {
-    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.translate(cx, cy); ctx.rotate(-.35);
-    for (var i = 0; i < 6; i++) { ctx.beginPath(); ctx.ellipse(0, 0, Math.max(.01, r * Math.sin(i * Math.PI / 12 + .001)), r, 0, 0, 7); ctx.stroke(); }
-    ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke();
-    for (i = -4; i <= 4; i++) { var yy = r * Math.sin(i * Math.PI / 10), q = Math.sqrt(r * r - yy * yy); ctx.beginPath(); ctx.moveTo(-q, yy); ctx.lineTo(q, yy); ctx.stroke(); }
-    ctx.restore();
+  function raster(x, y, a, b, c) { ctx.fillStyle = c; for (var j = 0; j < b; j++) for (var i = j % 2; i < a; i += 2) ctx.fillRect(Math.round(x) + i, Math.round(y) + j, 1, 1); }
+  function titel(x, y, a, str) {
+    rect(x, y, a, 17, PAPIER); for (var i = 0; i < 6; i++) rect(x + 4, y + 3 + i * 2, a - 8, 1, TINTE);
+    kante(x + 9, y + 3, 11, 11, 1, BEIGE); rect(x + 6, y + 3, 3, 11, PAPIER); rect(x + 20, y + 3, 3, 11, PAPIER);
+    tx.font = 'bold 11px ' + SANS; var m = tx.measureText(str).width; rect(x + a / 2 - m / 2 - 8, y + 2, m + 16, 13, PAPIER); text(str, x + a / 2, y + 12, 'bold 11px ' + SANS, TINTE, 'center'); rect(x, y + 17, a, 1, TINTE);
   }
-  function firma() {
-    rect(0, 0, w, h, '#ffffff');
-    var top = N ? 118 : 150, nw = N ? 0 : 232, m = N ? 24 : nw + 48, sl = '#46566a', fb = h - 46;
-    rect(0, 0, w, top, sl); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, top); ctx.clip(); globe(w - (N ? 70 : 190), top * .72, N ? 100 : 170, 'rgba(255,255,255,.28)'); ctx.restore();
-    text('Leinsle Design', N ? 24 : 32, top * .56, 'bold ' + (N ? 30 : 36) + 'px ' + ARIAL, '#fff'); text('Lösungen für das Internet', N ? 25 : 33, top * .56 + 28, '14px ' + SANS, '#d5dbe3');
-    rect(0, top, w, 34, '#d9dde3'); rect(0, top + 33, w, 1, '#a9b0ba'); text('Startseite  >  Willkommen', N ? 24 : m, top + 22, '13px ' + SANS, '#333');
-    var nav = ['Startseite', 'Unternehmen', 'Leistungen', 'Referenzen', 'Aktuelles', 'Kontakt', 'Impressum'], y = top + 34;
-    if (!N) {
-      rect(0, y, nw, h - y, '#eceef1'); rect(nw, y, 1, h - y, '#c3c8cf');
-      nav.forEach(function (q, i) { var ny = y + 16 + i * 44; if (!i) rect(0, ny, nw, 43, '#fff'); rect(0, ny + 43, nw, 1, '#d3d7dd'); rect(32, ny + 18, 6, 6, i ? '#8d98a6' : sl); text(q, 50, ny + 27, (i ? '' : 'bold ') + '15px ' + SANS, '#2c3744'); });
-    }
-    var L = w - m - (N ? 24 : 56), k = Math.min(1.3, Math.max(1, h / 690)); y += 58 * k;
-    text('Herzlich willkommen', m, y, 'bold ' + (N ? 24 : 28) + 'px ' + ARIAL, sl); y += 40 * k;
-    y = wrap('Wir begrüßen Sie auf unserer Internetpräsenz. Auf den folgenden Seiten informieren wir Sie über unser Unternehmen und unsere Leistungen.', m, y, Math.min(L, 660), 27, '16px ' + SANS, '#333') + 22 * k;
-    var two = !N, bw = two ? (L - 28) / 2 : L, bh = Math.min(190, Math.max(130, two ? fb - y - 40 : (fb - y - 60) / 2));
-    [['Aktuelles', ['Unsere neue Internetseite ist online', 'Newsletter abonnieren', 'Pressemitteilungen']], ['Leistungen', ['Planung', 'Gestaltung', 'Programmierung']]].forEach(function (q, i) {
-      var bx = two ? m + i * (bw + 28) : m, by = two ? y : y + i * (bh + 22);
-      ctx.strokeStyle = '#b9c0ca'; ctx.lineWidth = 1; ctx.strokeRect(bx + .5, by + .5, bw - 1, bh - 1); rect(bx + 1, by + 1, bw - 2, 33, '#e4e7ec'); text(q[0], bx + 14, by + 23, 'bold 15px ' + SANS, '#2c3744');
-      q[1].forEach(function (z, j) { if (62 + j * 30 > bh - 6) return; text('>', bx + 14, by + 64 + j * 30, '14px ' + SANS, '#8d98a6'); link(z, bx + 32, by + 64 + j * 30, (N ? '13px ' : '14px ') + SANS, '#2d4a78'); });
-    });
-    rect(0, fb, w, 46, sl); text(N ? 'Optimiert für 1024 x 768' : 'Startseite  |  Sitemap  |  Druckversion  |  Optimiert für 1024 x 768', N ? 24 : 32, fb + 28, '13px ' + SANS, '#dfe4ea');
+  function kasten(x, y, a, b, str, zeilen, neu) {
+    rect(x + 3, y + 3, a, b, DUNKEL); rect(x, y, a, b, TINTE); rect(x + 1, y + 1, a - 2, b - 2, PAPIER); rect(x + 1, y + 1, a - 2, 16, TINTE); text(str, x + 8, y + 13, 'bold 11px ' + SANS, PAPIER);
+    zeilen.forEach(function (z, j) { var yy = y + 34 + j * (b > 96 ? 21 : 17); if (yy > y + b - 5) return; rect(x + 9, yy - 6, 4, 4, TINTE); var m = link(z, x + 20, yy, '11px ' + SANS); if (neu && !j) stern = { x: x + 20 + m + 16, y: yy - 4 }; });
   }
 
-  function draw(t) { lastT = t; ctx.setTransform(dpr * s, 0, 0, dpr * s, 0, 0); firma(); }
-  layout(); draw(0); running = true;   /* steht still, ein Bild genügt */
+  function seite() {
+    var rl = 5, rx = rl, ry = rl, rw = w - 2 * rl, rh = h - 2 * rl, f = '11px ' + SANS;
+    /* Schreibtisch und Fenster */
+    rect(0, 0, w, h, BEIGE); raster(0, 0, w, h, '#b9b09d'); rect(rx, ry, rw, rh, TINTE); rect(rx + 1, ry + 1, rw - 2, rh - 2, BEIGE); titel(rx + 1, ry + 1, rw - 2, 'Leinsle Design - Willkommen');
+    var x0 = rx + 1, x1 = rx + rw - 1, y = ry + 19, kopf = N ? 78 : 86, fuss = 24, u = ry + rh - 1 - fuss;
+    /* Kopf: Name mit hartem Schlagschatten, rechts der grüne Schirm */
+    var gr = N ? 25 : 38, sw = N ? 84 : Math.min(250, w * .34), nx = x0 + (N ? 11 : 16), ny = y + (N ? 36 : 48);
+    tx.font = 'bold ' + gr + 'px ' + SANS; sw = N ? 0 : Math.min(sw, x1 - 26 - nx - Math.ceil(tx.measureText('Leinsle Design').width)); text('Leinsle Design', nx + 2, ny + 2, 'bold ' + gr + 'px ' + SANS, DUNKEL); text('Leinsle Design', nx, ny, 'bold ' + gr + 'px ' + SANS, TINTE); text('Lösungen für das Internet', nx + 1, ny + 20, f, TINTE);
+    if (N) { feld = null; } else { var fx = x1 - sw - 10; kante(fx, y + 8, sw, kopf - 16, 0, NACHT); feld = { x: fx + 6, y: y + 14, a: sw - 12, b: kopf - 28 }; }
+    y += kopf; rect(x0, y - 2, x1 - x0, 1, DUNKEL); rect(x0, y - 1, x1 - x0, 1, HELL);
+    var nav = ['Startseite', 'Unternehmen', 'Leistungen', 'Referenzen', 'Aktuelles', 'Kontakt', 'Impressum'], ix = x0 + 8, iw;
+    if (!N) {
+      var nw = Math.round(Math.min(148, w * .21)), bh = Math.min(26, Math.floor((u - y - 40) / 7) - 2);
+      nav.forEach(function (q, i) { var by = y + 8 + i * (bh + 3); kante(x0 + 8, by, nw, bh, i, i ? BEIGE : '#c6beac'); text(q, x0 + 20 + (i ? 0 : 1), by + Math.round(bh / 2) + 4 + (i ? 0 : 1), (i ? '' : 'bold ') + f, TINTE); });
+      var cy = y + 8 + 7 * (bh + 3) + 3; if (u - cy > 32) { kante(x0 + 8, u - 32, nw, 25, 0, NACHT); uhr = { x: x0 + 8 + nw / 2, y: u - 15 }; } else uhr = null;
+      ix = x0 + 8 + nw + 9;
+    } else { uhr = null; }
+    iw = x1 - 8 - ix;
+    if (N) { var hb = 52; kante(ix, y + 6, iw, hb, 0, NACHT); feld = { x: ix + 6, y: y + 12, a: iw - 12, b: hb - 12 }; y += hb + 8;
+      /* Hochformat: die wichtigsten Punkte als Tasten, wenn Platz ist */
+      if (u - y > 330) { var tb = (iw - 6) / 2, th = 27; ['Startseite', 'Leistungen', 'Referenzen', 'Kontakt'].forEach(function (q, i) { var tx0 = ix + (i % 2) * (tb + 6), ty = y + 6 + (i >> 1) * (th + 5); kante(tx0, ty, tb, th, i, i ? BEIGE : '#c6beac'); text(q, tx0 + tb / 2 + (i ? 0 : 1), ty + 17 + (i ? 0 : 1), (i ? '' : 'bold ') + f, TINTE, 'center'); }); y += 2 * th + 13; } }
+    /* Inhalt: eingelassenes Blatt mit Rollbalken */
+    kante(ix, y + (N ? 6 : 8), iw, u - y - (N ? 12 : 15), 0, PAPIER); var sb = 15, bx = ix + iw - sb - 2, bo = y + (N ? 8 : 10), bu = u - (N ? 8 : 9); rect(bx, bo, sb, bu - bo, BEIGE); raster(bx, bo, sb, bu - bo, HELL);
+    kante(bx, bo, sb, sb, 1, BEIGE); kante(bx, bu - sb, sb, sb, 1, BEIGE); kante(bx, bo + sb, sb, Math.round((bu - bo) * .42), 1, BEIGE); for (var i = 0; i < 4; i++) { rect(bx + 7 - i, bo + 5 + i, 1 + 2 * i, 1, TINTE); rect(bx + 7 - i, bu - 6 - i, 1 + 2 * i, 1, TINTE); }
+    var m = ix + (N ? 14 : 20), L = bx - m - (N ? 12 : 18), enge = u - y < 260, luft = N ? Math.max(0, Math.min(1, (u - y - 300) / 130)) : 0, yy = y + (N ? 34 + 8 * luft : 40);
+    text('Herzlich willkommen!', m, yy, 'bold ' + (N ? 16 : 20) + 'px ' + SANS, TINTE); yy += 9; raster(m, yy, L, 3, TINTE); yy += enge ? 18 : 23;
+    yy = wrap('Wir begrüßen Sie auf unserer Internetpräsenz. Auf den folgenden Seiten informieren wir Sie über unser Unternehmen und unsere Leistungen.', m, yy, L, N ? 16 + 2 * luft : 17, f) + (enge ? -4 : 6 + 8 * luft);
+    /* Kästen: nebeneinander, wenn die Zeilen samt NEU hineinpassen, sonst untereinander; weitere nur, wenn Platz bleibt */
+    var K = [['Aktuelles', ['Unsere neue Internetseite', 'Newsletter abonnieren', 'Pressemitteilungen'], 1], ['Leistungen', ['Planung', 'Gestaltung', 'Programmierung']], ['Service', ['Gästebuch', 'Sitemap', 'Druckversion']], ['Kontakt', ['E-Mail', 'Telefon', 'Anfahrt']]];
+    var eins = N || (L - 17) / 2 < 194, sp = eins ? 1 : 2, bw = eins ? L - 3 : Math.floor((L - 17) / 2), ab = N ? 12 + 6 * luft : 16, frei = u - (N ? 24 : 26) - yy, hh = N ? Math.min(82 + 26 * luft, (frei - 2) / 2 - 7) : Math.min(116, eins ? (frei - ab) / 2 : frei);
+    stern = null; if (hh > 36) K.forEach(function (q, i) { var r = Math.floor(i / sp), ky = yy + r * (hh + ab), kh = Math.min(hh, frei - r * (hh + ab)); if (kh < (r < 2 / sp ? 36 : 84) || (!eins && r && frei - r * (hh + ab) < 84)) return; kasten(m + (i % sp) * (bw + 14), ky, bw, kh, q[0], q[1], q[2]); });
+    /* Statuszeile */
+    var fa = N ? Math.min(158, w - 126) : Math.min(300, w * .46); kante(x0 + 8, u + 1, fa, 18, 0); text(N ? 'Optimiert für 640 x 480' : 'Fertig.  Optimiert für 640 x 480', x0 + 16, u + 14, f, TINTE);
+  }
+  /* Was sich bewegt: Nullen und Einsen auf dem Schirm, das blinkende NEU und die Uhr */
+  function zufall(i) { var q = Math.sin(i * 127.1 + 311.7) * 43758.5453; return q - Math.floor(q); }
+  function leben(n) {
+    if (feld) {
+      if (!ziffern) ziffern = ['0', '1'].map(function (z) { return ['#0c5a2a', '#1fae52', GRUEN].map(function (c) { var g = document.createElement('canvas'); g.width = 8; g.height = 10; var alt = ctx; ctx = g.getContext('2d'); if (z === '1') { rect(3, 1, 2, 7, c); rect(2, 2, 1, 1, c); rect(2, 7, 4, 1, c); } else { rect(2, 1, 3, 1, c); rect(2, 7, 3, 1, c); rect(1, 2, 1, 5, c); rect(5, 2, 1, 5, c); } ctx = alt; return g; }); });
+      rect(feld.x, feld.y, feld.a, feld.b, NACHT); var sp = Math.floor(feld.a / 9), ze = Math.floor(feld.b / 10), ox = Math.round(feld.x + (feld.a - sp * 9) / 2) + 1, oy = Math.round(feld.y + (feld.b - ze * 10) / 2) + 1;
+      for (var c = 0; c < sp; c++) { var v = .25 + zufall(c + 9) * .5, kopf = (n * v + zufall(c) * 40) % (ze + 7); for (var r = 0; r < ze; r++) { var ab = kopf - r, st = ab >= 0 && ab < 1.2 ? 2 : ab >= 0 && ab < 4.5 ? 1 : 0; ctx.drawImage(ziffern[zufall(c * 31 + r * 7 + Math.floor(n / 9 + zufall(c + r * 13) * 5)) > .5 ? 1 : 0][st], ox + c * 9, oy + r * 10); } }
+      ctx.fillStyle = 'rgba(2,12,6,.35)'; for (r = 0; r < feld.b; r += 2) ctx.fillRect(Math.round(feld.x), Math.round(feld.y) + r, Math.round(feld.a), 1);
+    }
+    if (stern && n % 14 < 10) { var sx = Math.round(stern.x), sy = Math.round(stern.y); [[-13, -4, 26, 8], [-11, -6, 22, 12], [-15, -2, 30, 4], [-6, -8, 4, 16], [2, -8, 4, 16]].forEach(function (q) { rect(sx + q[0], sy + q[1], q[2], q[3], PUNKT); }); text('NEU', sx, sy + 4, 'bold 9px ' + SANS, TINTE, 'center'); }
+    if (uhr) { var d = new Date(), z = function (q) { return (q < 10 ? '0' : '') + q; }; text(z(d.getHours()) + ':' + z(d.getMinutes()) + ':' + z(d.getSeconds()), uhr.x, uhr.y, 'bold 14px ' + MONO, GRUEN, 'center'); }
+  }
+  function draw(t) {
+    lastT = t; var n = Math.floor(t * 12); if (n === bild && still) return; bild = n;
+    if (!still) { stern = null; seite(); still = document.createElement('canvas'); still.width = w; still.height = h; still.getContext('2d').drawImage(klein, 0, 0); } else ctx.drawImage(still, 0, 0);
+    leben(n); out.imageSmoothingEnabled = false; out.drawImage(klein, 0, 0, w * P, h * P);
+  }
+  function lauf() { if (!running) return; raf = requestAnimationFrame(lauf); draw((performance.now() - t0) / 1000); }
+  layout(); draw(0); running = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); if (running) raf = requestAnimationFrame(lauf);
 
   window.Retro = {
     canvas: cv, t0: t0,
     size: function () { return { W: W, H: H, dpr: dpr }; },
     impactPoint: function () { return { x: W * .42, y: H * .5 }; },
     relayout: function () { layout(); draw(lastT); },
-    freeze: function () { running = false; cancelAnimationFrame(raf); draw((performance.now() - t0) / 1000); },
+    freeze: function () { running = false; cancelAnimationFrame(raf); bild = -1; draw((performance.now() - t0) / 1000); },
     stop: function () { running = false; cancelAnimationFrame(raf); }
   };
-})();
-</script>
+})();</script>
 
 <div class="wrap">
 <a class="skip" href="#main">Zum Inhalt springen</a>
